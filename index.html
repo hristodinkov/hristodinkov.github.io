@@ -4,138 +4,317 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hristo Dinkov – Game Developer</title>
+<meta name="description" content="Portfolio of Hristo Dinkov, game development student working in Unity, Unreal Engine 5 and C++/OpenGL.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
 <style>
-  :root {
-    --bg: #13151f;
-    --panel: #1c2030;
-    --line: #2d3350;
-    --text: #e8eaf3;
-    --muted: #9aa0b8;
-    --accent: #7aa2ff;
-  }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "IBM Plex Sans", system-ui, sans-serif;
-    line-height: 1.6;
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "IBM Plex Sans", system-ui, sans-serif; line-height: 1.65; }
+  h1, h2, h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.1; margin: 0; }
+  a { color: var(--accent); }
+  a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 1050px; margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  nav { position: fixed; inset: 0 0 auto 0; z-index: 10; background: var(--nav); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  nav .brand { font-family: "Space Grotesk", sans-serif; font-weight: 700; color: var(--text); text-decoration: none; font-size: 1.1rem; }
+  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+  nav ul a { color: rgba(232,236,241,.8); text-decoration: none; transition: color .2s; }
+  nav ul a:hover, nav ul a:focus-visible { color: var(--accent); }
+
+  /* hero */
+    #home { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; background: linear-gradient(rgba(15,23,32,.65), rgba(15,23,32,.65)), url("img/GameEngine/WebsiteBackground.gif") center / cover no-repeat; }
+  .hero { position: relative; }
+  .hero h1 { font-size: clamp(2.8rem, 9vw, 6rem); }
+  .grad { color: var(--accent); }
+  .role { font-size: clamp(1.1rem, 3vw, 1.6rem); color: var(--muted); margin: 16px 0 32px; min-height: 2em; }
+  .role span { color: var(--text); border-right: 2px solid var(--accent); padding-right: 4px; }
+  .btn { display: inline-block; padding: 12px 26px; border-radius: 999px; font-weight: 500; text-decoration: none; margin: 0 12px 12px 0; transition: transform .2s, box-shadow .2s, background .2s; }
+  .btn.primary { background: var(--accent); color: var(--ink); }
+  .btn.primary:hover { background: var(--text); }
+  .btn.ghost { border: 1.5px solid rgba(232,236,241,.6); color: var(--text); }
+  .btn.ghost:hover { background: rgba(232,236,241,.12); }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.3); }
+
+  section { padding: 96px 0; }
+  h2 { font-size: 2.2rem; margin-bottom: 36px; }
+
+  /* about */
+  .about { display: grid; grid-template-columns: 280px 1fr; gap: 48px; align-items: center; }
+  .photo { width: 280px; height: 280px; border-radius: 50%; border: 4px solid transparent; background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(135deg, var(--accent), var(--deep)) border-box; display: grid; place-items: center; overflow: hidden; font-family: "Space Grotesk", sans-serif; font-size: 5rem; }
+  .photo > * { grid-area: 1 / 1; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .about p { max-width: 62ch; color: var(--muted); font-size: 1.08rem; }
+  .about strong { color: var(--text); }
+
+  /* skills */
+  #skills { background: var(--alt); }
+  .badges { display: flex; flex-wrap: wrap; gap: 16px; }
+  .badge { position: relative; width: 68px; height: 68px; display: grid; place-items: center; background: var(--text); border-radius: 16px; transition: transform .2s; }
+  .badge img { width: 40px; height: 40px; display: block; }
+  .badge:hover, .badge:focus-visible { transform: translateY(-5px) rotate(-3deg); outline: none; }
+  .badge::after { content: attr(data-name); position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--line); color: var(--text); padding: 4px 10px; border-radius: 6px; font-size: .8rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
+  .badge:hover::after, .badge:focus-visible::after { opacity: 1; }
+
+    /* projects: two cards per row, picture on top, details below */
+  #projects .wrap { max-width: 1300px; padding: 0 40px; }
+  #projects h2, .grid { width: min(100%, 1220px); margin-inline: auto; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .card { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.25); transition: border-color .25s, box-shadow .25s; }
+  .card:hover { border-color: var(--accent); box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  .media { color: var(--text); text-decoration: none; min-height: 180px; display: grid; place-items: center; overflow: hidden; background: var(--nav); border-bottom: 1px solid var(--line); }
+  .media img { width: 100%; height: auto; object-fit: contain; display: block; }
+  .ph { font-family: "Space Grotesk", sans-serif; font-size: 1.8rem; font-weight: 700; padding: 0 16px; text-align: center; }
+  .info { display: flex; flex-direction: column; gap: 14px; padding: 20px; flex: 1; min-width: 0; }
+  .card h3 { font-size: 1.45rem; line-height: 1.15; }
+  .card h3 a { color: inherit; text-decoration: none; }
+  .card h3 a:hover { color: var(--accent); }
+  .card h3 .sub { display: block; font-size: .6em; font-weight: 500; color: var(--muted); margin-top: 6px; }
+  .desc { margin: 0; color: var(--muted); font-size: .95rem; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .cols { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .col + .col { border-top: 1px solid var(--line); padding-top: 14px; }
+  .col h4 { font-family: "Space Grotesk", sans-serif; font-size: 1rem; margin: 0 0 8px; }
+  .slist { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .slist li { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .9rem; }
+  .slist svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .dlist { margin: 0; padding-left: 1.2em; color: var(--muted); font-size: .9rem; }
+  .dlist li { margin: 0 0 6px; }
+  .plinks { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 4px; }
+  .plinks a { padding: 5px 16px; border: 1.5px solid rgba(232,236,241,.5); border-radius: 999px; color: var(--text); text-decoration: none; font-size: .88rem; transition: background .2s; }
+  .plinks a:hover { background: rgba(232,236,241,.14); }
+  .plinks a.main { background: var(--accent); border-color: var(--accent); color: var(--ink); font-weight: 500; }
+  .plinks a.main:hover { background: var(--accent); opacity: .9; }
+  .note { color: var(--muted); margin-top: 24px; }
+
+  /* contact */
+  #contact { background: var(--deep); color: var(--text); }
+  .contact p { color: rgba(232,236,241,.85); max-width: 52ch; }
+  .contact .links { display: flex; flex-wrap: wrap; margin-top: 20px; }
+  #contact .btn.primary { background: var(--accent); color: var(--ink); }
+  #contact .btn.primary:hover { background: var(--text); }
+  #contact .btn.ghost { border-color: rgba(232,236,241,.6); color: var(--text); }
+  #contact .btn.ghost:hover { background: rgba(232,236,241,.12); }
+  #contact .btn:focus-visible { outline-color: var(--accent); }
+  footer { background: var(--deep); text-align: center; color: rgba(232,236,241,.7); padding: 28px 0 40px; font-size: .9rem; border-top: 1px solid rgba(232,236,241,.15); }
+
+  /* reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s, transform .7s; }
+  .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 860px) {
+    #projects .wrap { padding: 0 20px; }
+    .grid { grid-template-columns: 1fr; }
   }
-  main { max-width: 1000px; margin: 0 auto; padding: 72px 24px; }
-  h1 {
-    font-family: "Space Grotesk", sans-serif;
-    font-size: clamp(2.4rem, 7vw, 4.2rem);
-    line-height: 1.05;
-    margin: 0 0 16px;
+  @media (max-width: 720px) {
+    .about { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .photo { width: 220px; height: 220px; }
+    .badges { justify-content: center; }
+    nav ul { gap: 14px; font-size: .92rem; }
   }
-  .intro { max-width: 60ch; color: var(--muted); font-size: 1.1rem; margin: 0 0 12px; }
-  .links a { color: var(--accent); margin-right: 20px; }
-  h2 { font-family: "Space Grotesk", sans-serif; font-size: 1.5rem; margin: 56px 0 20px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
-  .card {
-    display: flex; flex-direction: column; gap: 10px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 20px;
-    color: inherit; text-decoration: none;
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .card, .badge, .btn { transition: none; }
   }
-  .card:hover, .card:focus-visible { border-color: var(--accent); outline: none; }
-  .card h3 { font-family: "Space Grotesk", sans-serif; margin: 0; font-size: 1.2rem; }
-  .card p { margin: 0; color: var(--muted); flex: 1; }
-  .meta { display: flex; gap: 16px; font-size: .9rem; color: var(--muted); }
-  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin-right: 6px; }
-  .note { color: var(--muted); }
-  footer { margin-top: 64px; color: var(--muted); font-size: .9rem; }
+    #projects .wrap { max-width: 1400px !important; }
+  #projects h2, #projects .grid { width: min(100%, 1320px) !important; }
 </style>
 </head>
 <body>
-<main>
-  <h1>Hristo Dinkov</h1>
-  <p class="intro">Student and game developer working in Unity, Unreal Engine 5 and C++/OpenGL. Below are the projects I'm proudest of.</p>
-  <p class="links">
-    <a href="https://github.com/hristodinkov">GitHub profile</a>
-  </p>
 
-  <h2>Projects</h2>
-  <div class="grid" id="projects"></div>
-  <p class="note" id="status"></p>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#home">Hristo Dinkov</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
 
-  <footer>Built with plain HTML and hosted on GitHub Pages.</footer>
-</main>
+<header id="home">
+  <div class="wrap hero">
+    <h1>Hi, I'm <span class="grad">Hristo</span></h1>
+    <p class="role"><span id="typed"></span></p>
+    <a class="btn primary" href="#projects">See my projects</a>
+    <a class="btn ghost" href="https://drive.google.com/file/d/1k76umz5N62BG4gwHekaELhmuWudSRFvr/view?usp=sharing">Resume</a>
+  </div>
+</header>
 
+<section id="about">
+  <div class="wrap about reveal">
+    <div class="photo">
+      <span>H</span>
+      <img src="img/mainPage/ico_holandiq.jpg" alt="Portrait of Hristo" onerror="this.remove()">
+    </div>
+    <div>
+      <h2>About me</h2>
+      <p>Hello! I'm <strong>Hristo</strong>, a game development student at <strong>Saxion University of Applied Sciences</strong>. In my studies I create game prototypes in <strong>Unity</strong> and <strong>Unreal Engine 5</strong>, and I'm building my own engine in <strong>C++ and OpenGL</strong> to understand how games work under the hood. Right now I'm also working on a <strong>VR project</strong>.</p>
+      <p>My goal is to become a <strong>game programmer</strong>. I enjoy the creative process of bringing game ideas to life, and I'm eager to learn new technologies, work on exciting projects and help create immersive games. I'm looking for an internship where I can learn from a team and ship something real. This portfolio shows the prototypes and projects I've made so far. I hope you enjoy exploring them!</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap reveal">
+    <h2>Skills &amp; tools</h2>
+    <div class="badges" id="badges"></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2 class="reveal">Projects</h2>
+    <div class="grid" id="project-list"></div>
+    <p class="note" id="status"></p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact reveal">
+    <h2>Let's talk</h2>
+    <p>I'm open to internships and collaborations. The best way to reach me is by email.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:hristodinkov34@gmail.com">Send me an email</a>
+      <a class="btn ghost" href="https://github.com/hristodinkov">GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/hristo-dinkov-gamedev/">LinkedIn</a>
+      <a class="btn ghost" href="https://icaka-xd.itch.io/">itch.io</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="year"></span> Hristo Dinkov</footer>
+
+<script src="projects.js"></script>
 <script>
-  const USER = "hristodinkov";
+  /* ============ EDIT THIS PART ============ */
+  const ROLES = ["Gameplay/Tools Programmer", "Unity & Unreal Engine 5", "C++ / OpenGL engine programmer"];
 
-  const PINNED = [
-    { repo: "Dungeon Generator" },
-    { repo: "Game Engine"},
-    { repo: "The Hémennekes of Aamsveen" },
-    { repo: "Knucklebones" },
-    { repo: "Dungeon Crawler project" },
-    { repo: "Minesweeper" }
+  // Tech stack icons, shown in this order (hover an icon to see its name).
+  const DEV = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/";
+  const BADGES = [
+    ["Unity", DEV + "unity/unity-original.svg"],
+    ["Unreal Engine", DEV + "unrealengine/unrealengine-original.svg"],
+    ["C#", DEV + "csharp/csharp-original.svg"],
+    ["C++", DEV + "cplusplus/cplusplus-original.svg"],
+    ["VR", "img/mainPage/VR.png"],
+    ["OpenGL", DEV + "opengl/opengl-original.svg"],
+    ["WebGL", DEV + "webgl/webgl-original.svg"],
+    ["Git", DEV + "git/git-original.svg"],
+    ["GitHub", DEV + "github/github-original.svg"],
+    ["CMake", DEV + "cmake/cmake-original.svg"],
+    ["Jira", DEV + "jira/jira-original.svg"],
+    ["Trello", DEV + "trello/trello-original.svg"],
+    ["Itch.io", "https://cdn.simpleicons.org/itchdotio/FA5C5C"],
+    ["HTML5", DEV + "html5/html5-original.svg"],
+    [".NET", DEV + "dotnetcore/dotnetcore-original.svg"],
+    ["Blazor", DEV + "blazor/blazor-original.svg"],
+    ["Bootstrap", DEV + "bootstrap/bootstrap-original.svg"],
+    ["Firebase", DEV + "firebase/firebase-original.svg"],
+    ["MySQL", DEV + "mysql/mysql-original.svg"],
+    ["Microsoft SQL Server", DEV + "microsoftsqlserver/microsoftsqlserver-original.svg"]
   ];
 
-  const grid = document.getElementById("projects");
-  const status = document.getElementById("status");
 
-  function card(data, override) {
-    const a = document.createElement("a");
-    a.className = "card";
-    a.href = data.html_url;
-    a.target = "_blank";
-    a.rel = "noopener";
+  const GRADIENTS = [
+    "linear-gradient(135deg,#1E3A5F,#14202E)",
+    "linear-gradient(135deg,#25405E,#17222F)",
+    "linear-gradient(135deg,#1B4B5A,#14202E)",
+    "linear-gradient(135deg,#333F66,#17222F)"
+  ];
 
-    const title = document.createElement("h3");
-    title.textContent = data.name;
+  /* year */
+  document.getElementById("year").textContent = new Date().getFullYear();
 
-    const desc = document.createElement("p");
-    desc.textContent = override || data.description || "No description yet.";
+  /* tech stack badges */
+  const badges = document.getElementById("badges");
+  BADGES.forEach(([name, src]) => {
+    const tile = document.createElement("div");
+    tile.className = "badge";
+    tile.dataset.name = name;
+    tile.tabIndex = 0;
+    const img = document.createElement("img");
+    img.src = src; img.alt = name; img.loading = "lazy";
+    tile.append(img);
+    badges.append(tile);
+  });
 
-    const meta = document.createElement("div");
-    meta.className = "meta";
-    if (data.language) {
-      const lang = document.createElement("span");
-      lang.innerHTML = '<span class="dot"></span>';
-      lang.append(data.language);
-      meta.append(lang);
-    }
-    const stars = document.createElement("span");
-    stars.textContent = "★ " + data.stargazers_count;
-    meta.append(stars);
-
-    a.append(title, desc, meta);
-    return a;
+  /* typing effect */
+  const typed = document.getElementById("typed");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) {
+    typed.textContent = ROLES[0];
+  } else {
+    let r = 0, i = 0, del = false;
+    (function tick() {
+      const word = ROLES[r];
+      typed.textContent = word.slice(0, i);
+      if (!del && i === word.length) { del = true; return setTimeout(tick, 1400); }
+      if (del && i === 0) { del = false; r = (r + 1) % ROLES.length; }
+      i += del ? -1 : 1;
+      setTimeout(tick, del ? 35 : 70);
+    })();
   }
 
-  async function load() {
-    const results = await Promise.allSettled(
-      PINNED.map(p =>
-        fetch(`https://api.github.com/repos/${USER}/${p.repo}`).then(r => {
-          if (!r.ok) throw new Error(p.repo);
-          return r.json();
-        })
-      )
-    );
-
-    let failed = 0;
-    results.forEach((res, i) => {
-      if (res.status === "fulfilled") {
-        grid.append(card(res.value, PINNED[i].description));
-      } else {
-        failed++;
-      }
-    });
-
-    if (failed) {
-      status.textContent = failed + " project(s) could not be loaded. Check the repo names in index.html.";
-    }
+  /* project cards (the data comes from projects.js) */
+  const grid = document.getElementById("project-list");
+  const projectsLoaded = typeof PROJECTS !== "undefined";
+  if (!projectsLoaded) {
+    document.getElementById("status").textContent = "The projects could not be loaded. Make sure projects.js is uploaded in the same folder as index.html.";
   }
+  (projectsLoaded ? PROJECTS : []).forEach((p, n) => {
+    const href = `projects/${p.slug}.html`;
+    const card = el("article", "card reveal");
 
-  load();
+    const media = el("a", "media");
+    media.href = href;
+    media.setAttribute("aria-label", p.title);
+    const placeholder = () => {
+      media.style.background = GRADIENTS[n % GRADIENTS.length];
+      media.replaceChildren(el("span", "ph", p.title));
+    };
+    if (p.image) {
+      const img = el("img");
+      img.src = p.image; img.alt = p.title + " preview"; img.loading = "lazy";
+      if (p.fit) img.style.objectFit = p.fit;
+      if (p.position) img.style.objectPosition = p.position;
+      img.onerror = placeholder;   // picture not uploaded yet: show a coloured block instead
+      media.append(img);
+    } else {
+      placeholder();
+    }
+
+    const info = el("div", "info");
+    const h = el("h3");
+    const title = el("a", "", p.title);
+    title.href = href;
+    h.append(title);
+    if (p.subtitle) h.append(el("span", "sub", p.subtitle));
+    info.append(h, el("p", "desc", p.text));
+
+    const facts = buildFacts(p);
+    if (facts) info.append(facts);
+
+    const row = el("div", "plinks");
+    const more = el("a", "main", "View project");
+    more.href = href;
+    row.append(more);
+    buildLinks(p).forEach(([label, url]) => { const a = el("a", "", label); a.href = url; a.target = "_blank"; a.rel = "noopener"; row.append(a); });
+    info.append(row);
+
+    card.append(media, info);
+    grid.append(card);
+  });
+
+  /* scroll reveal */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 </script>
 </body>
 </html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minesweeper – Hristo Dinkov</title>
+<meta name="description" content="Minesweeper: a small game with an online Firebase database and several difficulties, made during an internship in Plovdiv, Bulgaria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="../index.html">Hristo Dinkov</a>
+    <ul>
+      <li><a href="../index.html#projects">&larr; All projects</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap page">
+  <header class="phead">
+    <h1>Minesweeper</h1>
+    <p class="psub">Internship project at Programista</p>
+  </header>
+
+  <div class="intro">
+    <p>A small project of mine that I made during my internship at the company <strong>Programista</strong> in Plovdiv, Bulgaria. The Minesweeper includes an <strong>online database made with Firebase</strong>, 5 different difficulties and a custom difficulty.</p>
+    <!-- WRITE (optional): one or two sentences about what you did or learned during the internship. -->
+  </div>
+
+  <!-- Stats, Key Responsibilities and buttons come from projects.js -->
+  <section class="facts-panel" id="panel">
+    <div id="facts"></div>
+    <div class="plinks" id="plinks"></div>
+  </section>
+
+  <h2 class="sec">Preview</h2>
+  <figure class="hero-fig"><img src="../img/minesweeper/Minesweeper-Preview.gif" alt="Minesweeper preview" onerror="this.closest('figure').remove()"></figure>
+  <a class="videolink" href="https://icaka-xd.itch.io/minesweeper" target="_blank" rel="noopener">Play the build on itch.io &rarr;</a>
+
+  <h2 class="sec">Layer breakdown</h2>
+<div class="step nofig">
+  <div>
+    <h3><span class="num">1.</span>Business Layer</h3>
+    <p>In this layer we define our model classes and what kind of data they keep. It holds the data for:</p>
+    <ul>
+      <li>Player</li>
+      <li>Game</li>
+      <li>Difficulty settings</li>
+    </ul>
+  </div>
+  
+</div>
+<div class="step nofig">
+  <div>
+    <h3><span class="num">2.</span>Data Layer</h3>
+    <p>In this layer we create the CRUD (Create, Read, Update, Delete) methods for our database for every class in the model. It also holds the information about the connection to the database.</p>
+  </div>
+  
+</div>
+<div class="step nofig">
+  <div>
+    <h3><span class="num">3.</span>Service Layer</h3>
+    <p>This layer holds the logic of the game: how the bombs are spawned, marked or exploded. It also manages the connection between the view and the model of the Minesweeper.</p>
+  </div>
+  
+</div>
+<div class="step nofig">
+  <div>
+    <h3><span class="num">4.</span>Presentation Layer</h3>
+    <p>This is the presenter of the game.</p>
+  </div>
+  
+</div>
+
+  <!-- WRITE (optional): add more sections here, for example how the Firebase leaderboard works.
+       <h2 class="sec">Title</h2>
+       <p>Your text...</p> -->
+
+  <p class="back"><a href="../index.html#projects">&larr; Back to all projects</a></p>
+</main>
+
+<footer>&copy; <span id="year"></span> Hristo Dinkov</footer>
+
+<script src="../projects.js"></script>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const P = PROJECTS.find(p => p.slug === "minesweeper");
+  if (P) {
+    const facts = buildFacts(P);
+    const slot = document.getElementById("facts");
+    if (facts) slot.append(facts); else slot.remove();
+    const row = document.getElementById("plinks");
+    buildLinks(P).forEach(([label, href]) => { const a = el("a", "", label); a.href = href; a.target = "_blank"; a.rel = "noopener"; row.append(a); });
+    if (!row.children.length) row.remove();
+    if (!facts && !row.children.length) document.getElementById("panel").remove();
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+/* =====================================================
+   COLOURS – change the whole website from this one file
+   ===================================================== */
+:root {
+  --bg: #0F1720;       /* page background */
+  --alt: #121C28;      /* background of the Skills section */
+  --deep: #0D1B2A;     /* Contact section and footer */
+  --nav: #0B121A;      /* top bar */
+  --panel: #17222F;    /* cards and boxes */
+  --text: #E8ECF1;     /* main text */
+  --muted: rgba(232, 236, 241, .74);   /* softer text */
+  --line: rgba(232, 236, 241, .12);    /* thin borders */
+  --accent: #22D3EE;   /* links, icons, highlights, main buttons */
+  --ink: #0B121A;      /* dark text used on top of the accent colour */
+}
+
+/* shared base */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: "IBM Plex Sans", system-ui, sans-serif; line-height: 1.65; }
+h1, h2, h3, h4 { font-family: "Space Grotesk", sans-serif; line-height: 1.15; margin: 0; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

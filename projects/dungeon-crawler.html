@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dungeon Crawler – Hristo Dinkov</title>
+<meta name="description" content="Dungeon Crawler: a Unity game built to explore design patterns such as FSM, Blackboard, EventBus, Observer and Factory.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="../index.html">Hristo Dinkov</a>
+    <ul>
+      <li><a href="../index.html#projects">&larr; All projects</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap page">
+  <header class="phead">
+    <h1>Dungeon Crawler</h1>
+    <p class="psub">Design patterns in Unity</p>
+  </header>
+
+  <div class="intro">
+    <p>This is my own Unity game, which I am still working on. I made it so I can explore design patterns in coding.</p>
+    <p>The enemies (Skeletons, Mages and Dragons) are controlled by my own <strong>Finite State Machine (FSM)</strong> with a shared <strong>Blackboard</strong>. With it, an enemy can react to the player and move between different states, and the Dragon even has two phases in its fight.</p>
+    <p>The systems in the game don't depend on each other directly. They talk through a global <strong>EventBus</strong>, so XP, quests, loot, UI and spawners just listen to the events they need. All the game data, like enemies, items and damage types, is made with <strong>ScriptableObjects</strong>. The UI uses the <strong>Observer pattern</strong> to update automatically when something happens to the player or an enemy, and the inventory uses the <strong>Factory pattern</strong> for using items.</p>
+    <!-- WRITE (optional): one more sentence about what you want to do next with the game. -->
+  </div>
+
+  <!-- Stats, Key Responsibilities and buttons come from projects.js -->
+  <section class="facts-panel" id="panel">
+    <div id="facts"></div>
+    <div class="plinks" id="plinks"></div>
+  </section>
+
+  <h2 class="sec">Preview</h2>
+  <figure class="hero-fig"><img src="../img/dungeon-crawler/dungeon_enemies.gif" alt="Dungeon Crawler enemies" onerror="this.closest('figure').remove()"></figure>
+  <figure class="hero-fig"><img src="../img/dungeon-crawler/DragonShowcase.gif" alt="Dungeon Crawler dragon boss" onerror="this.closest('figure').remove()"></figure>
+
+  <h2 class="sec">Design patterns used in this project</h2>
+<div class="step nofig">
+  <div>
+    <h3><span class="num">1.</span>Finite State Machine (FSM)</h3>
+    <p>A modular system that drives all enemy behavior. Each enemy (Skeleton, Mage, Dragon) is controlled by a dedicated FSM composed of States, Transitions and Enter/Exit/Step hooks.</p>
+    <ul>
+      <li>Clear separation of behaviors</li>
+      <li>Reusable state logic</li>
+      <li>Predictable transitions</li>
+    </ul>
+  </div>
+  
+</div>
+<div class="step nofig">
+  <div>
+    <h3><span class="num">2.</span>Hierarchical FSM (Dragon boss)</h3>
+    <p>The Dragon uses a multi-layered FSM for its 2 phases:</p>
+    <ul>
+      <li>Phase 1 FSM (ground melee behavior)</li>
+      <li>Phase 2 FSM (airborne fireball loop)</li>
+    </ul>
+    <p>This structure allows complex boss behavior while keeping each phase isolated and maintainable.</p>
+  </div>
+  
+</div>
+<div class="step nofig">
+  <div>
+    <h3><span class="num">3.</span>Blackboard pattern</h3>
+    <p>A shared data container passed to all states. It stores:</p>
+    <ul>
+      <li>Transforms</li>
+      <li>NavMeshAgent</li>
+      <li>Animator</li>
+      <li>Attack colliders</li>
+      <li>Projectile prefabs</li>
+      <li>Ranges, cooldowns and rotate speed</li>
+      <li>Dragon-specific fields</li>
+    </ul>
+    <p>The Blackboard removes the need for states to hold their own references, reducing duplication and coupling.</p>
+  </div>
+  
+</div>
+<div class="step nofig">
+  <div>
+    <h3><span class="num">4.</span>EventBus pattern (global events)</h3>
+    <p><code>EnemyEventBus.OnEnemyDied</code> broadcasts enemy death events to the entire game. Systems listening to this event:</p>
+    <ul>
+      <li>XPManager (awards XP)</li>
+      <li>QuestManager (updates objectives)</li>
+      <li>EnemySpawner (respawns enemies)</li>
+      <li>Loot system (drops items)</li>
+      <li>UI (updates counters)</li>
+    </ul>
+  </div>
+  
+</div>
+<div class="step nofig">
+  <div>
+    <h3><span class="num">5.</span>Observer pattern (player &amp; enemy UI)</h3>
+    <p>UI and visual feedback react to gameplay events without referencing gameplay logic directly.</p>
+    <h5>EnemyObserver handles</h5>
+    <ul>
+      <li>HP bar updates</li>
+      <li>Hurt flash</li>
+      <li>Death reactions</li>
+    </ul>
+    <h5>PlayerObserver handles</h5>
+    <ul>
+      <li>HP bar updates</li>
+      <li>Vignette hurt effect</li>
+      <li>Heal events</li>
+    </ul>
+    <p>Observers subscribe and unsubscribe automatically on enable/disable.</p>
+  </div>
+  
+</div>
+<div class="step nofig">
+  <div>
+    <h3><span class="num">6.</span>Factory pattern (item creation &amp; usage)</h3>
+    <p>Two factory systems are used:</p>
+    <h5>Item Factory</h5>
+    <p><code>ItemData.CreateItem()</code> generates runtime item instances from ScriptableObjects.</p>
+    <h5>UseItem Factory</h5>
+    <p><code>UseItemCreator.Create(item)</code> returns a ConsumeItem, an EquipItem, or null.</p>
+    <p>This allows new item behaviors to be added without modifying existing code.</p>
+  </div>
+  
+</div>
+<div class="step nofig">
+  <div>
+    <h3><span class="num">7.</span>ScriptableObject architecture</h3>
+    <p>Used extensively for data-driven design:</p>
+    <ul>
+      <li><strong>EnemyData</strong> &ndash; factory for creating Enemy instances</li>
+      <li><strong>ItemData</strong> &ndash; defines item stats, visuals and behavior</li>
+    </ul>
+    <p>This allows designers to modify gameplay without touching code.</p>
+  </div>
+  
+</div>
+<div class="step nofig">
+  <div>
+    <h3><span class="num">8.</span>Event-driven progression (XP &amp; quests)</h3>
+    <p>Progression systems react to events rather than polling:</p>
+    <ul>
+      <li>XP increases when enemies die</li>
+      <li>Level-ups adjust stats and UI</li>
+      <li>Quests update automatically</li>
+      <li>Doors open when objectives complete</li>
+    </ul>
+    <p>This keeps gameplay logic clean and reactive.</p>
+  </div>
+  
+</div>
+
+  <h2 class="sec">Future improvements</h2>
+  <ul class="clean">
+    <li>Change placeholder assets</li>
+    <li>Sync the animation and attack cycles</li>
+    <li>Combine this project with my <a href="dungeon-generator.html">Dungeon Generator</a> project</li>
+  </ul>
+
+  <!-- WRITE (optional): add more sections here.
+       <h2 class="sec">Title</h2>
+       <p>Your text...</p> -->
+
+  <p class="back"><a href="../index.html#projects">&larr; Back to all projects</a></p>
+</main>
+
+<footer>&copy; <span id="year"></span> Hristo Dinkov</footer>
+
+<script src="../projects.js"></script>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const P = PROJECTS.find(p => p.slug === "dungeon-crawler");
+  if (P) {
+    const facts = buildFacts(P);
+    const slot = document.getElementById("facts");
+    if (facts) slot.append(facts); else slot.remove();
+    const row = document.getElementById("plinks");
+    buildLinks(P).forEach(([label, href]) => { const a = el("a", "", label); a.href = href; a.target = "_blank"; a.rel = "noopener"; row.append(a); });
+    if (!row.children.length) row.remove();
+    if (!facts && !row.children.length) document.getElementById("panel").remove();
+  }
+</script>
+</body>
+</html>

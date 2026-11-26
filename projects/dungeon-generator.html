@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dungeon Generator – Hristo Dinkov</title>
+<meta name="description" content="Dungeon Generator: a procedural dungeon generator in Unity using BSP, a room graph, marching squares and BFS floor filling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="../index.html">Hristo Dinkov</a>
+    <ul>
+      <li><a href="../index.html#projects">&larr; All projects</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap page">
+  <header class="phead">
+    <h1>Dungeon Generator</h1>
+    <p class="psub">Procedural dungeon generation in Unity</p>
+  </header>
+
+  <div class="intro">
+    <p>A fully procedural dungeon generator built in Unity, capable of creating a unique dungeon layout every time the scene runs. It uses <strong>Binary Space Partitioning</strong> to split space into rooms, builds a connectivity <strong>graph</strong> to ensure all areas are reachable, and removes loops or unnecessary rooms to keep the layout clean.</p>
+    <p>After the logical structure is complete, the system generates walls using <strong>marching squares</strong> and fills the walkable areas with a <strong>BFS floor-filling algorithm</strong>. The result is a fully navigable dungeon where the player can move using either Unity's NavMesh or a <strong>custom Dijkstra pathfinding system</strong>.</p>
+    <!-- WRITE (optional): one more sentence about why you built this or what you learned from it. -->
+  </div>
+
+  <!-- Stats, Key Responsibilities and buttons come from projects.js -->
+  <section class="facts-panel" id="panel">
+    <div id="facts"></div>
+    <div class="plinks" id="plinks"></div>
+  </section>
+
+  <h2 class="sec">Preview</h2>
+  <figure class="hero-fig"><img src="../img/dungeon-generator/dungeon.gif" alt="Dungeon generation preview" onerror="this.closest('figure').remove()"></figure>
+
+  <h2 class="sec">Dungeon generation stages</h2>
+<div class="step">
+  <div>
+    <h3><span class="num">1.</span>Room Splitting (BSP)</h3>
+    <p>The dungeon starts as one large rectangle and is recursively split horizontally and vertically.</p>
+  </div>
+  <figure><img src="../img/dungeon-generator/roomSpliting.png" alt="Room Splitting (BSP)" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+</div>
+<div class="step">
+  <div>
+    <h3><span class="num">2.</span>Door Spawning</h3>
+    <p>Intersecting rooms generate door rectangles that ensure connectivity.</p>
+  </div>
+  <figure><img src="../img/dungeon-generator/potentialDoorSpawning.png" alt="Door Spawning" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+</div>
+<div class="step">
+  <div>
+    <h3><span class="num">3.</span>Making the rooms not loop + 25% room deletion</h3>
+    <p>A graph is built using rooms and doors as nodes. Edges represent valid connections. The graph is converted into a tree to remove loops. A percentage of small rooms is removed while keeping the graph connected.</p>
+  </div>
+  <figure><img src="../img/dungeon-generator/noRoomLooping.png" alt="Making the rooms not loop + 25% room deletion" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+</div>
+<div class="step">
+  <div>
+    <h3><span class="num">4.</span>Wall Construction (Marching Squares)</h3>
+    <p>A 2D tilemap is created from rooms and doors. After that, walls are placed using the created tilemap and the marching-squares logic.</p>
+  </div>
+  <figure><img src="../img/dungeon-generator/buildingWalls.png" alt="Wall Construction (Marching Squares)" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+</div>
+<div class="step">
+  <div>
+    <h3><span class="num">5.</span>Floor Filling (BFS)</h3>
+    <p>A BFS flood fill creates the walkable floor tiles and optionally builds nodes for Dijkstra pathfinding.</p>
+  </div>
+  <figure><img src="../img/dungeon-generator/buildingFloor.png" alt="Floor Filling (BFS)" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+</div>
+<div class="step">
+  <div>
+    <h3><span class="num">6.</span>The dungeon is built and the player can move</h3>
+    <p>The player can move around in the finished dungeon.</p>
+  </div>
+  <figure><img src="../img/dungeon-generator/movingPlayer.gif" alt="The dungeon is built and the player can move" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+</div>
+
+  <h2 class="sec">Features</h2>
+  <div class="group"><h3>Dungeon generation</h3><ul class="clean">
+    <li>Recursive horizontal/vertical room splitting (BSP)</li>
+    <li>Automatic door placement based on room intersections</li>
+    <li>Optional removal of small rooms while preserving graph connectivity</li>
+    <li>Graph-based structure for rooms and doors</li>
+    <li>Ability to convert the graph into a loop-free tree</li>
+  </ul></div>
+  <div class="group"><h3>Tilemap &amp; wall generation</h3><ul class="clean">
+    <li>Marching-squares-style wall placement</li>
+    <li>Tilemap visualisation</li>
+    <li>Efficient coroutine-based wall spawning</li>
+    <li>ScriptableObject-based wall variants</li>
+  </ul></div>
+  <div class="group"><h3>Floor filling</h3><ul class="clean">
+    <li>BFS-based flood fill to generate walkable floor tiles</li>
+    <li>Optional graph node creation for Dijkstra pathfinding</li>
+    <li>Door-aware diagonal movement restrictions</li>
+  </ul></div>
+  <div class="group"><h3>Pathfinding (optional)</h3><ul class="clean">
+    <li>Dijkstra pathfinding using a custom graph</li>
+    <li>Automatic node/edge creation during floor fill</li>
+    <li>Player movement along calculated paths</li>
+  </ul></div>
+  <div class="group"><h3>Player &amp; camera</h3><ul class="clean">
+    <li>Click-to-move player controller</li>
+    <li>NavMeshAgent movement (when Dijkstra is disabled)</li>
+  </ul></div>
+
+  <h2 class="sec">Controls</h2>
+  <ul class="clean">
+    <li><strong>Left click:</strong> move the player</li>
+    <li><strong>S:</strong> switch to instant generation</li>
+    <li><strong>Space:</strong> skip the current step (step-by-step mode)</li>
+  </ul>
+
+  <h2 class="sec">Requirements</h2>
+  <ul class="clean"><li>Unity 6000.3.9f1 or newer</li></ul>
+
+  <h2 class="sec">Known issues</h2>
+  <ul class="clean"><li>Dijkstra pathfinding</li></ul>
+
+  <h2 class="sec">Future improvements</h2>
+  <ul class="clean">
+    <li>Fixing the Dijkstra pathfinding</li>
+    <li>Implement A* pathfinding</li>
+    <li>Combine this project with my other dungeon project, <a href="dungeon-crawler.html">Dungeon Crawler</a></li>
+  </ul>
+
+  <!-- WRITE (optional): add more sections here, for example a challenge you solved.
+       <h2 class="sec">Title</h2>
+       <p>Your text...</p> -->
+
+  <p class="back"><a href="../index.html#projects">&larr; Back to all projects</a></p>
+</main>
+
+<footer>&copy; <span id="year"></span> Hristo Dinkov</footer>
+
+<script src="../projects.js"></script>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const P = PROJECTS.find(p => p.slug === "dungeon-generator");
+  if (P) {
+    const facts = buildFacts(P);
+    const slot = document.getElementById("facts");
+    if (facts) slot.append(facts); else slot.remove();
+    const row = document.getElementById("plinks");
+    buildLinks(P).forEach(([label, href]) => { const a = el("a", "", label); a.href = href; a.target = "_blank"; a.rel = "noopener"; row.append(a); });
+    if (!row.children.length) row.remove();
+    if (!facts && !row.children.length) document.getElementById("panel").remove();
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gnome vs Hands – Hristo Dinkov</title>
+<meta name="description" content="Gnome vs Hands: a Unity game where enemy gnomes and the player's hands are driven by finite state machines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="../index.html">Hristo Dinkov</a>
+    <ul>
+      <li><a href="../index.html#projects">&larr; All projects</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap page">
+  <header class="phead">
+    <h1>Gnome vs Hands</h1>
+    <p class="psub"></p>
+  </header>
+
+  <div class="intro">
+    <p>A Unity game where enemy gnomes and the player's hands are driven by finite state machines.</p>
+    <!-- WRITE: 2-4 sentences about the game. For example what the game is about, which game it is based on,
+         and what is special about it. Copy this pattern for each paragraph:
+         <p>Your text...</p> -->
+  </div>
+
+  <!-- Stats, Key Responsibilities and buttons come from projects.js -->
+  <section class="facts-panel" id="panel">
+    <div id="facts"></div>
+    <div class="plinks" id="plinks"></div>
+  </section>
+
+  <!-- WRITE: add a picture or GIF. Put the file in img/gnome-vs-hands/ and copy this line (change the file name and the text):
+       <h2 class="sec">Preview</h2>
+       <figure class="hero-fig"><img src="../img/gnome-vs-hands/preview.gif" alt="Gnome vs Hands preview"></figure> -->
+
+  <!-- WRITE: how the game works / what you built. Copy this pattern as many times as you like:
+       <h2 class="sec">Gameplay</h2>
+       <p>Your text...</p>
+       or a list:
+       <ul class="clean"><li>Point one</li><li>Point two</li></ul> -->
+
+  <!-- WRITE (optional): future improvements
+       <h2 class="sec">Future improvements</h2>
+       <ul class="clean"><li>...</li></ul> -->
+  <!-- The Trailer and itch.io buttons, the stats and "Key Responsibilities" are filled in from projects.js -->
+
+  <p class="back"><a href="../index.html#projects">&larr; Back to all projects</a></p>
+</main>
+
+<footer>&copy; <span id="year"></span> Hristo Dinkov</footer>
+
+<script src="../projects.js"></script>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const P = PROJECTS.find(p => p.slug === "gnome-vs-hands");
+  if (P) {
+    const facts = buildFacts(P);
+    const slot = document.getElementById("facts");
+    if (facts) slot.append(facts); else slot.remove();
+    const row = document.getElementById("plinks");
+    buildLinks(P).forEach(([label, href]) => { const a = el("a", "", label); a.href = href; a.target = "_blank"; a.rel = "noopener"; row.append(a); });
+    if (!row.children.length) row.remove();
+    if (!facts && !row.children.length) document.getElementById("panel").remove();
+  }
+</script>
+</body>
+</html>
