@@ -32,8 +32,8 @@
     <p class="sub" id="psub">Custom C++ / OpenGL game engine</p>
   </header>
 
-  <!-- the picture/GIF (from "image" in projects.js) sits next to the starting description -->
-  <section class="hero" id="hero">
+
+  <section class="hero stacked" id="hero">
     <div class="hero-media" id="showcase"></div>
     <div class="hero-text" id="intro">
 <p>A custom <strong>C++/OpenGL</strong> game engine built from scratch, featuring a Unity-like <strong>Transform system</strong> with hierarchical GameObjects, parent&ndash;child relationships and automatic world/local matrix updates. Every object can contain models, colliders and modular logic through a flexible <strong>Behavior system</strong>, like in Unity.</p>
@@ -54,46 +54,16 @@
 
   <article class="post">
 <h2>Engine systems</h2>
-<div class="item">
-<h3>1. GameObject &amp; Transform System</h3>
-<p>Core entity system supporting parent&ndash;child hierarchies, world/local transforms and automatic model matrix updates. Every object can contain a model, a collider, multiple behaviors and multiple children.</p>
-<figure><img src="../img/GameEngine/GO_showcase.gif" alt="1. GameObject &amp; Transform System" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-</div>
-<div class="item">
-<h3>2. Behavior System</h3>
-<p>Component-like scripts (Translate, Rotate, SinMovement, custom behaviors) that update every frame. Behaviors are modular and attachable to any GameObject.</p>
-<figure><img src="../img/GameEngine/behaviour_showcase.gif" alt="2. Behavior System" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-</div>
-<div class="item">
-<h3>3. Rendering Pipeline (OpenGL)</h3>
-<p>Shader loading, compilation, linking, uniform management, MVP matrix setup, texture binding and model rendering. Includes a controllable camera with WASD movement and mouse rotation.</p>
-<figure><img src="../img/GameEngine/camera_showcase.gif" alt="3. Rendering Pipeline (OpenGL)" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-</div>
-<div class="item">
-<h3>4. Convex Collision System (SAT)</h3>
-<p>Full Separating Axis Theorem implementation: face normals, edge cross-products, axis projection and overlap testing. Works with any convex mesh.</p>
-<figure><img src="../img/GameEngine/cubes_noGrid.gif" alt="4. Convex Collision System (SAT)" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-</div>
-<div class="item">
-<h3>5. Spatial Hash Grid</h3>
-<p>Hashes objects into 3D grid cells to drastically reduce SAT calls. Only nearby objects are tested. Essential for scaling to thousands of objects.</p>
-<figure><img src="../img/GameEngine/cubes_withGrid.gif" alt="5. Spatial Hash Grid" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-</div>
-<div class="item">
-<h3>6. Scene &amp; SceneManager</h3>
-<p>Supports multiple scenes, active scene switching and object spawning.</p>
-<figure><img src="../img/GameEngine/scene_switch.gif" alt="6. Scene &amp; SceneManager" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-</div>
-<div class="item">
-<h3>7. ADS Lighting</h3>
-<p>Ambient&ndash;Diffuse&ndash;Specular lighting system for dynamic scene illumination.</p>
-<figure><img src="../img/GameEngine/light.gif" alt="7. ADS Lighting" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-</div>
-<div class="item">
-<h3>8. Post-Processing</h3>
-<p>Supports invert, grayscale, edge detection and pixelization effects.</p>
-<figure><img src="../img/GameEngine/post_processing.gif" alt="8. Post-Processing" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-</div>
+<ol class="stages">
+<li class="stage"><span class="num">1</span><div class="stage-text"><h3>GameObject &amp; Transform System</h3><p>Core entity system supporting parent&ndash;child hierarchies, world/local transforms and automatic model matrix updates. Every object can contain a model, a collider, multiple behaviors and multiple children.</p></div><figure><img src="../img/GameEngine/GO_showcase.gif" alt="GameObject &amp; Transform System" loading="lazy" onerror="this.closest('figure').remove()"></figure></li>
+<li class="stage"><span class="num">2</span><div class="stage-text"><h3>Behavior System</h3><p>Component-like scripts (Translate, Rotate, SinMovement, custom behaviors) that update every frame. Behaviors are modular and attachable to any GameObject.</p></div><figure><img src="../img/GameEngine/behaviour_showcase.gif" alt="Behavior System" loading="lazy" onerror="this.closest('figure').remove()"></figure></li>
+<li class="stage"><span class="num">3</span><div class="stage-text"><h3>Rendering Pipeline (OpenGL)</h3><p>Shader loading, compilation, linking, uniform management, MVP matrix setup, texture binding and model rendering. Includes a controllable camera with WASD movement and mouse rotation.</p></div><figure><img src="../img/GameEngine/camera_showcase.gif" alt="Rendering Pipeline (OpenGL)" loading="lazy" onerror="this.closest('figure').remove()"></figure></li>
+<li class="stage"><span class="num">4</span><div class="stage-text"><h3>Convex Collision System (SAT)</h3><p>Full Separating Axis Theorem implementation: face normals, edge cross-products, axis projection and overlap testing. Works with any convex mesh.</p></div><figure><img src="../img/GameEngine/cubes_noGrid.gif" alt="Convex Collision System (SAT)" loading="lazy" onerror="this.closest('figure').remove()"></figure></li>
+<li class="stage"><span class="num">5</span><div class="stage-text"><h3>Spatial Hash Grid</h3><p>Hashes objects into 3D grid cells to drastically reduce SAT calls. Only nearby objects are tested. Essential for scaling to thousands of objects.</p></div><figure><img src="../img/GameEngine/cubes_withGrid.gif" alt="Spatial Hash Grid" loading="lazy" onerror="this.closest('figure').remove()"></figure></li>
+<li class="stage"><span class="num">6</span><div class="stage-text"><h3>Scene &amp; SceneManager</h3><p>Supports multiple scenes, active scene switching and object spawning.</p></div><figure><img src="../img/GameEngine/scene_switch.gif" alt="Scene &amp; SceneManager" loading="lazy" onerror="this.closest('figure').remove()"></figure></li>
+<li class="stage"><span class="num">7</span><div class="stage-text"><h3>ADS Lighting</h3><p>Ambient&ndash;Diffuse&ndash;Specular lighting system for dynamic scene illumination.</p></div><figure><img src="../img/GameEngine/light.gif" alt="ADS Lighting" loading="lazy" onerror="this.closest('figure').remove()"></figure></li>
+<li class="stage"><span class="num">8</span><div class="stage-text"><h3>Post-Processing</h3><p>Supports invert, grayscale, edge detection and pixelization effects.</p></div><figure><img src="../img/GameEngine/post_processing.gif" alt="Post-Processing" loading="lazy" onerror="this.closest('figure').remove()"></figure></li>
+</ol>
 
 <h2>Built with</h2>
 <ul>

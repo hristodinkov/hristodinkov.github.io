@@ -92,6 +92,7 @@ footer .who { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-s
 /* ---------- picture next to the starting description ---------- */
 .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: center; margin-top: 26px; }
 .hero.no-media { grid-template-columns: 1fr; }
+.hero.stacked { grid-template-columns: 1fr; gap: 22px; }
 .hero-media img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); background: var(--nav); box-shadow: 0 12px 36px rgba(0,0,0,.4); }
 .hero-text p { color: var(--muted); font-size: 1.04rem; margin: 0 0 12px; }
 .hero-text p:last-child { margin-bottom: 0; }

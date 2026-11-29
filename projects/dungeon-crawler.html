@@ -32,16 +32,18 @@
     <p class="sub" id="psub">Design patterns in Unity</p>
   </header>
 
-  <!-- the picture/GIF (from "image" in projects.js) sits next to the starting description -->
-  <section class="hero" id="hero">
+  <section class="hero stacked" id="hero">
     <div class="hero-media" id="showcase"></div>
     <div class="hero-text" id="intro">
-<p>This is my own Unity game, which I am still working on. I made it so I can explore design patterns in coding.</p>
-<p>The enemies (Skeletons, Mages and Dragons) are controlled by my own <strong>Finite State Machine (FSM)</strong> with a shared <strong>Blackboard</strong>. With it, an enemy can react to the player and move between different states, and the Dragon even has two phases in its fight.</p>
-<p>The systems in the game don't depend on each other directly. They talk through a global <strong>EventBus</strong>, so XP, quests, loot, UI and spawners just listen to the events they need. All the game data, like enemies, items and damage types, is made with <strong>ScriptableObjects</strong>. The UI uses the <strong>Observer pattern</strong> to update automatically when something happens to the player or an enemy, and the inventory uses the <strong>Factory pattern</strong> for using items.</p>
-<!-- WRITE (optional): one more paragraph about what you want to do next with the game. -->
+<p>I built this project to get hands-on with the design patterns that keep game code clean as it grows. Each system uses a pattern for a specific reason.</p>
 
+<p>Enemy behavior runs on a <strong>Finite State Machine (FSM)</strong>. Skeletons, Mages and Dragons are always in exactly one state, like patrolling, chasing or attacking, and each state decides when to hand over to the next. That keeps their logic easy to follow and easy to extend. The Dragon uses the same system to switch into a second phase mid-fight. The states share a <strong>Blackboard</strong>, a common pool of information such as the player's position, the enemy's health and its current target. Any state can read from it, so states don't need to know about each other.</p>
 
+<p>Most systems don't call each other directly. They communicate through a global <strong>EventBus</strong>. When an enemy dies, it just announces it, and XP, quests, loot and spawners each pick up the event if they care. I can add or remove a system without touching the others.</p>
+
+<p>Game data lives in <strong>ScriptableObjects</strong>. Enemies, items and damage types are assets rather than hard-coded values, so I can tweak numbers or create new content in the editor without rewriting any code.</p>
+
+<p>The UI uses the <strong>Observer pattern</strong>. Health bars and other feedback subscribe to the player and enemies and update themselves when something changes, so the game logic never has to push updates to the screen. The inventory uses the <strong>Factory pattern</strong>: when an item is used, a factory creates the right behavior for that item type, so adding a new item doesn't mean rewriting the inventory.</p>
     </div>
   </section>
   <hr>
@@ -69,7 +71,11 @@
   <li>Phase 1 FSM (ground melee behavior)</li>
   <li>Phase 2 FSM (airborne fireball loop)</li>
 </ul><p>This structure allows complex boss behavior while keeping each phase isolated and maintainable.</p>
-<figure><img src="../img/DungeonCrawler/DragonShowcase.gif" alt="2. Hierarchical FSM (Dragon boss)" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+<figure>
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/o42K_Yu8XxA" title="Dragon boss fight" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"></iframe>
+  </div>
+</figure>
 </div>
 <div class="item">
 <h3>3. Blackboard pattern</h3>

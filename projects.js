@@ -83,7 +83,7 @@ const PROJECTS = [
     slug: "minesweeper",
     title: "Minesweeper",
     subtitle: "Internship project at Programista",
-    image: "img/minesweeper/Minesweeper-Preview.gif",
+    image: "img/Mines/Mines.gif",
     text: "A Minesweeper with an online Firebase database, five difficulties and a custom difficulty, made during my internship in Plovdiv, Bulgaria.",
     stats: {
       Type: "Internship project",
