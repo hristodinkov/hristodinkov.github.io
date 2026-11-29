@@ -197,13 +197,30 @@ function buildLinks(p) {
 }
 
 
+
 /* =====================================================================
-   PROJECT PAGES: README look, video player and buttons at the bottom
+   PROJECT PAGES: README look, stat cards, video player, buttons at the bottom
    (this only runs on the pages inside the "projects" folder)
    ===================================================================== */
 function youtubeId(url) {
   const m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/))([\w-]{11})/);
   return m ? m[1] : null;
+}
+
+// an icon with its size written directly on it, so it can never turn into a huge black picture
+function svgIcon(paths, size) {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("viewBox", "0 0 24 24");
+  s.setAttribute("width", size);
+  s.setAttribute("height", size);
+  s.setAttribute("fill", "none");
+  s.setAttribute("stroke", "currentColor");
+  s.setAttribute("stroke-width", "2");
+  s.setAttribute("stroke-linecap", "round");
+  s.setAttribute("stroke-linejoin", "round");
+  s.setAttribute("aria-hidden", "true");
+  s.innerHTML = paths;
+  return s;
 }
 
 function videoBlock(title, src, tall) {
@@ -229,25 +246,13 @@ document.addEventListener("DOMContentLoaded", () => {
   // 1) put the whole page inside a README box
   const box = el("article", "readme");
   const bar = el("div", "readme-bar");
-  bar.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>README.md</span>';
+  bar.append(svgIcon('<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>', 18), el("span", "", "README.md"));
   const body = el("div", "readme-body");
   [...main.children].forEach(c => { if (c !== back) body.append(c); });
   box.append(bar, body);
   main.insertBefore(box, back);
 
-  // 2) YouTube links become a video player; "play" becomes a game player
-  const blocks = [];
-  if (p) {
-    (p.links || []).forEach(([label, href]) => {
-      const id = youtubeId(href);
-      if (id) blocks.push(videoBlock(label || "Video", "https://www.youtube-nocookie.com/embed/" + id));
-    });
-    if (p.play) blocks.push(videoBlock("Play in your browser", p.play, true));
-  }
-  const anchor = body.querySelector("#panel") || body.querySelector(".intro");
-  blocks.reverse().forEach(b => (anchor ? anchor.after(b) : body.prepend(b)));
-
-  // 3) buttons (GitHub, itch.io, ...) go to the bottom
+  // 2) buttons (GitHub, itch.io, ...) go to the bottom; YouTube links become players instead
   const row = document.getElementById("plinks");
   if (row) {
     [...row.children].forEach(a => { if (youtubeId(a.href)) a.remove(); });
@@ -261,6 +266,46 @@ document.addEventListener("DOMContentLoaded", () => {
       row.remove();
     }
   }
+
+  // 3) stats as cards, responsibilities as chips (data comes from projects.js)
   const panel = document.getElementById("panel");
-  if (panel && !panel.querySelector(".cols")) panel.remove();
+  if (panel && p) {
+    const facts = el("div", "facts2");
+    const stats = Object.entries(p.stats || {}).filter(([, v]) => v);
+    if (stats.length) {
+      const grid = el("div", "statgrid");
+      stats.forEach(([k, v]) => {
+        const card = el("div", "stat");
+        const ico = el("span", "ico");
+        ico.append(svgIcon(ICONS[k] || ICONS.Type, 22));
+        const txt = el("div", "txt");
+        txt.append(el("div", "k", k), el("div", "v", v));
+        card.append(ico, txt);
+        grid.append(card);
+      });
+      facts.append(grid);
+    }
+    if (p.did && p.did.length) {
+      facts.append(el("h3", "didh", "Key responsibilities"));
+      const chips = el("div", "chips");
+      p.did.forEach(x => chips.append(el("span", "chip", x)));
+      facts.append(chips);
+    }
+    if (facts.children.length) { panel.replaceChildren(facts); panel.classList.add("facts2-panel"); }
+    else panel.remove();
+  } else if (panel && !panel.querySelector(".cols")) {
+    panel.remove();
+  }
+
+  // 4) YouTube links become a video player; "play" becomes a game player
+  const blocks = [];
+  if (p) {
+    (p.links || []).forEach(([label, href]) => {
+      const id = youtubeId(href);
+      if (id) blocks.push(videoBlock(label || "Video", "https://www.youtube-nocookie.com/embed/" + id));
+    });
+    if (p.play) blocks.push(videoBlock("Play in your browser", p.play, true));
+  }
+  const anchor = body.querySelector("#panel") || body.querySelector(".intro");
+  blocks.reverse().forEach(b => (anchor ? anchor.after(b) : body.prepend(b)));
 });
