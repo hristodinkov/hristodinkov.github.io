@@ -4,7 +4,7 @@ const PROJECTS = [
     slug: "gameengine",                         // page: projects/rawengine.html
     title: "GameEngine",
     subtitle: "Custom C++ / OpenGL game engine",
-    image: "img/GameEngine/cubes_noGrid.gif",    // copy the GIFs from your repo's _gifs folder into img/rawengine/
+    image: "img/GameEngine/WebsiteBackground.gif",    
     text: "A game engine built from scratch in C++ and OpenGL, with a Unity-like GameObject and behavior system, SAT collision detection, post-processing and ADS lighting.",
     stats: {
       Type: "School project",                                // WRITE: e.g. "Personal project" or "School project"

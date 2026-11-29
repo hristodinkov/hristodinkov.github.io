@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../theme.css">
-<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="page.css">
 </head>
 <body>
 
@@ -17,158 +17,208 @@
   <div class="wrap">
     <a class="brand" href="../index.html">Hristo Dinkov</a>
     <ul>
-      <li><a href="../index.html#projects">&larr; All projects</a></li>
-      <li><a href="../index.html#contact">Contact</a></li>
+      <li><a href="../index.html">HOME</a></li>
+      <li><a href="../index.html#about">ABOUT</a></li>
+      <li><a href="../index.html#projects">PROJECTS</a></li>
+      <li><a href="../index.html#contact">CONTACT</a></li>
+      <li><a class="resume" href="https://drive.google.com/file/d/1k76umz5N62BG4gwHekaELhmuWudSRFvr/view?usp=sharing" target="_blank" rel="noopener">Resume</a></li>
     </ul>
   </div>
 </nav>
 
-<main class="wrap page">
-  <header class="phead">
-    <h1>Knucklebones</h1>
-    <p class="psub">Online multiplayer dice game</p>
+<main class="proj">
+  <header>
+    <h1 id="ptitle">Knucklebones</h1>
+    <p class="sub" id="psub">Online multiplayer dice game</p>
   </header>
 
-  <div class="intro">
-    <p>A two-player, turn-based dice game built in Unity with a <strong>server-authoritative multiplayer</strong> architecture. The project follows the <strong>MVC (Model-View-Controller)</strong> pattern, adapted for a client-server setup.</p>
-    <p>Each player has a 3x3 grid. On your turn, two dice are rolled, you pick one and place it in a column. Matching dice in a column multiply your score, and placing a die destroys your opponent's dice of the same value in that column.</p>
-    <p>The game runs on a standalone <strong>C# console server</strong> that handles rooms, turn order, validation, timers and reconnection, while the Unity client only sends choices and renders what the server tells it. All communication uses <strong>OSC (Open Sound Control)</strong> messages over TCP, and game traffic is limited to plain integers (dice values, rows, columns, scores).</p>
-    <!-- WRITE (optional): one more sentence about what you learned from building the multiplayer part. -->
-  </div>
+  <!-- the picture/GIF (from "image" in projects.js) sits next to the starting description -->
+  <section class="hero" id="hero">
+    <div class="hero-media" id="showcase"></div>
+    <div class="hero-text" id="intro">
+<p>A two-player, turn-based dice game built in Unity with a <strong>server-authoritative multiplayer</strong> architecture. The project follows the <strong>MVC (Model-View-Controller)</strong> pattern, adapted for a client-server setup.</p>
+<p>Each player has a 3x3 grid. On your turn, two dice are rolled, you pick one and place it in a column. Matching dice in a column multiply your score, and placing a die destroys your opponent's dice of the same value in that column.</p>
+<p>The game runs on a standalone <strong>C# console server</strong> that handles rooms, turn order, validation, timers and reconnection, while the Unity client only sends choices and renders what the server tells it. All communication uses <strong>OSC (Open Sound Control)</strong> messages over TCP, and game traffic is limited to plain integers (dice values, rows, columns, scores).</p>
+<!-- WRITE (optional): one more paragraph about what you learned from building the multiplayer part. -->
 
-  <!-- Stats, Key Responsibilities and buttons come from projects.js -->
-  <section class="facts-panel" id="panel">
-    <div id="facts"></div>
-    <div class="plinks" id="plinks"></div>
+
+    </div>
   </section>
+  <hr>
 
-  <h2 class="sec">Preview</h2>
-  <figure class="hero-fig"><a href="https://youtu.be/gObpI6FQbgk" target="_blank" rel="noopener"><img src="../img/knucklebones/preview1.png" alt="Knucklebones gameplay preview" onerror="this.closest('figure').remove()"></a><figcaption>Click the picture to watch the gameplay video.</figcaption></figure>
-  <a class="videolink" href="https://youtu.be/gObpI6FQbgk" target="_blank" rel="noopener">Watch the gameplay video &rarr;</a>
+  <!-- Stats, Key Responsibilities, buttons and videos come from projects.js -->
+  <div id="facts"></div>
+  <div class="plinks" id="plinks"></div>
+  <div id="videos"></div>
+  <hr>
 
-  <h2 class="sec">Game rules</h2>
-  <ul class="clean">
-    <li>Each player has a 3x3 grid made of 3 columns</li>
-    <li>Every turn, two dice are rolled and the active player picks one of them</li>
-    <li>The chosen die is placed in a column of the player's own grid (it falls into the first free row)</li>
-    <li>All dice with the same value in the <strong>opponent's matching column</strong> are destroyed</li>
-    <li>Column score: all different &ndash; the sum of the dice; two matching &ndash; the matching pair counts double; three matching &ndash; the sum counts triple</li>
-    <li>The game ends when one player's grid is full. The highest total score wins, equal scores are a draw</li>
-  </ul>
+  <article class="post">
+<h2>Game rules</h2>
+<ul>
+  <li>Each player has a 3x3 grid made of 3 columns</li>
+  <li>Every turn, two dice are rolled and the active player picks one of them</li>
+  <li>The chosen die is placed in a column of the player's own grid (it falls into the first free row)</li>
+  <li>All dice with the same value in the <strong>opponent's matching column</strong> are destroyed</li>
+  <li>Column score: all different &ndash; the sum of the dice; two matching &ndash; the matching pair counts double; three matching &ndash; the sum counts triple</li>
+  <li>The game ends when one player's grid is full. The highest total score wins, equal scores are a draw</li>
+</ul>
 
-  <h2 class="sec">Architecture</h2>
-  <div class="tablewrap"><table class="t">
-    <thead><tr><th>Part</th><th>Description</th></tr></thead>
-    <tbody>
-      <tr><td>Dedicated Server</td><td>A standalone console app listening on port <code>50001</code>. It accepts connections, assigns players to rooms and runs every <code>GameRoom</code> each tick.</td></tr>
-      <tr><td>Game Rooms</td><td>Each room holds two players, the authoritative <code>Model</code> grids, dice rolls, the turn order and the timers. Rooms are created automatically and cleaned up when empty.</td></tr>
-      <tr><td>Unity Client</td><td><code>Client</code> handles the TCP connection and OSC messages, then raises C# events. <code>Controller</code> sends player input, while <code>View</code> and <code>UIView</code> subscribe to the events to render dice, scores, turns and windows.</td></tr>
-      <tr><td>Input &amp; Selection</td><td><code>CameraClickDetector</code> raycasts the mouse click, and <code>Selectable</code> marks dice and columns. <code>SelectedDiceVisual</code> and <code>SelectColumn</code> highlight the chosen die and the valid columns.</td></tr>
-    </tbody>
-  </table></div>
+<h2>Architecture</h2>
+<div class="tablewrap"><table class="t">
+  <thead><tr><th>Part</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>Dedicated Server</td><td>A standalone console app listening on port <code>50001</code>. It accepts connections, assigns players to rooms and runs every <code>GameRoom</code> each tick.</td></tr>
+    <tr><td>Game Rooms</td><td>Each room holds two players, the authoritative <code>Model</code> grids, dice rolls, the turn order and the timers. Rooms are created automatically and cleaned up when empty.</td></tr>
+    <tr><td>Unity Client</td><td><code>Client</code> handles the TCP connection and OSC messages, then raises C# events. <code>Controller</code> sends player input, while <code>View</code> and <code>UIView</code> subscribe to the events to render dice, scores, turns and windows.</td></tr>
+    <tr><td>Input &amp; Selection</td><td><code>CameraClickDetector</code> raycasts the mouse click, and <code>Selectable</code> marks dice and columns. <code>SelectedDiceVisual</code> and <code>SelectColumn</code> highlight the chosen die and the valid columns.</td></tr>
+  </tbody>
+</table></div>
 
-  <h2 class="sec">MVC pattern</h2>
-  <p class="lead" style="color:var(--muted)">The project separates game data, input handling and presentation. Because the game is networked, the Model lives on the server, and the client keeps a lightweight copy of it.</p>
-  <div class="tablewrap"><table class="t">
-    <thead><tr><th>Role</th><th>Classes</th><th>Responsibility</th></tr></thead>
-    <tbody>
-      <tr><td>Model</td><td><code>Model</code> (server), <code>LocalClientModel</code> (client)</td><td><code>Model</code> is the authoritative 3x3 grid: dice placement, removal of matching dice, column and total score. <code>LocalClientModel</code> is the client's copy of the grid values, updated only by server messages.</td></tr>
-      <tr><td>View</td><td><code>View</code>, <code>UIView</code>, <code>SelectColumn</code>, <code>SelectedDiceVisual</code></td><td><code>View</code> spawns and destroys dice in the grids. <code>UIView</code> shows scores, turn, timers and the game over / disconnect windows. <code>SelectColumn</code> and <code>SelectedDiceVisual</code> highlight the selected die and valid columns. Views never change game state, they only react to events.</td></tr>
-      <tr><td>Controller</td><td><code>Controller</code></td><td>Receives player input (choose die, choose column, rematch, leave) and forwards it to the server through <code>Client</code>. It does not modify the grid, because the server decides whether a move is valid.</td></tr>
-    </tbody>
-  </table></div>
-  <div class="group" style="margin-top:22px">
-    <h3>How the pieces communicate</h3>
-    <ul class="clean">
-      <li><strong>Controller to Model:</strong> the controller sends an <em>intent</em> (<code>/ChooseColumn</code>) to the server, and the server validates it and updates the <code>Model</code>.</li>
-      <li><strong>Model to View:</strong> the server broadcasts the result, <code>Client</code> updates the <code>LocalClientModel</code> and raises C# events such as <code>OnGridUpdated</code>, <code>OnScoreUpdated</code> and <code>OnTurnChanged</code>. The views subscribe to these events (Observer pattern), so the View never polls the Model.</li>
-      <li><strong>Decoupling:</strong> <code>View</code> and <code>UIView</code> have no knowledge of the network or the server, only of the <code>Client</code> events. The same <code>Model</code> class also runs on the console server without any Unity dependency.</li>
-    </ul>
-  </div>
+<h2>MVC pattern</h2>
+<p>The project separates game data, input handling and presentation. Because the game is networked, the Model lives on the server, and the client keeps a lightweight copy of it.</p>
+<div class="tablewrap"><table class="t">
+  <thead><tr><th>Role</th><th>Classes</th><th>Responsibility</th></tr></thead>
+  <tbody>
+    <tr><td>Model</td><td><code>Model</code> (server), <code>LocalClientModel</code> (client)</td><td><code>Model</code> is the authoritative 3x3 grid: dice placement, removal of matching dice, column and total score. <code>LocalClientModel</code> is the client's copy of the grid values, updated only by server messages.</td></tr>
+    <tr><td>View</td><td><code>View</code>, <code>UIView</code>, <code>SelectColumn</code>, <code>SelectedDiceVisual</code></td><td><code>View</code> spawns and destroys dice in the grids. <code>UIView</code> shows scores, turn, timers and the game over / disconnect windows. <code>SelectColumn</code> and <code>SelectedDiceVisual</code> highlight the selected die and valid columns. Views never change game state, they only react to events.</td></tr>
+    <tr><td>Controller</td><td><code>Controller</code></td><td>Receives player input (choose die, choose column, rematch, leave) and forwards it to the server through <code>Client</code>. It does not modify the grid, because the server decides whether a move is valid.</td></tr>
+  </tbody>
+</table></div>
+<h3>How the pieces communicate</h3>
+<ul>
+  <li><strong>Controller to Model:</strong> the controller sends an <em>intent</em> (<code>/ChooseColumn</code>) to the server, and the server validates it and updates the <code>Model</code>.</li>
+  <li><strong>Model to View:</strong> the server broadcasts the result, <code>Client</code> updates the <code>LocalClientModel</code> and raises C# events such as <code>OnGridUpdated</code>, <code>OnScoreUpdated</code> and <code>OnTurnChanged</code>. The views subscribe to these events (Observer pattern), so the View never polls the Model.</li>
+  <li><strong>Decoupling:</strong> <code>View</code> and <code>UIView</code> have no knowledge of the network or the server, only of the <code>Client</code> events. The same <code>Model</code> class also runs on the console server without any Unity dependency.</li>
+</ul>
 
-  <h2 class="sec">Network messages (OSC over TCP)</h2>
-  <div class="tablewrap"><table class="t">
-    <thead><tr><th>Direction</th><th>Message</th><th>Purpose</th></tr></thead>
-    <tbody>
-      <tr><td>Client &rarr; Server</td><td><code>/RequestPlayerID</code> (token)</td><td>Join a room or reconnect with a saved token</td></tr>
-      <tr><td>Client &rarr; Server</td><td><code>/ChooseDice</code> (index)</td><td>Select one of the two rolled dice</td></tr>
-      <tr><td>Client &rarr; Server</td><td><code>/ChooseColumn</code> (column)</td><td>Place the selected die</td></tr>
-      <tr><td>Client &rarr; Server</td><td><code>/RequestRematch</code>, <code>/LeaveRoom</code></td><td>Rematch voting and leaving the match</td></tr>
-      <tr><td>Server &rarr; Client</td><td><code>/PlayerInfo</code>, <code>/TurnChanged</code></td><td>Which player you are and whose turn it is</td></tr>
-      <tr><td>Server &rarr; Client</td><td><code>/DiceRolled</code>, <code>/GridUpdated</code>, <code>/ScoreUpdated</code></td><td>Board state updates</td></tr>
-      <tr><td>Server &rarr; Client</td><td><code>/StartGame</code>, <code>/GameOver</code></td><td>Match start (and rematch) and the winner</td></tr>
-      <tr><td>Server &rarr; Client</td><td><code>/OpponentDisconnected</code>, <code>/OpponentReconnected</code>, <code>/OpponentLeft</code></td><td>Opponent connection state</td></tr>
-      <tr><td>Server &rarr; Client</td><td><code>/ReconnectCountdown</code>, <code>/MoveCountdown</code>, <code>/Ping</code></td><td>Timers and keep-alive</td></tr>
-    </tbody>
-  </table></div>
+<h2>Network messages (OSC over TCP)</h2>
+<div class="tablewrap"><table class="t">
+  <thead><tr><th>Direction</th><th>Message</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td>Client &rarr; Server</td><td><code>/RequestPlayerID</code> (token)</td><td>Join a room or reconnect with a saved token</td></tr>
+    <tr><td>Client &rarr; Server</td><td><code>/ChooseDice</code> (index)</td><td>Select one of the two rolled dice</td></tr>
+    <tr><td>Client &rarr; Server</td><td><code>/ChooseColumn</code> (column)</td><td>Place the selected die</td></tr>
+    <tr><td>Client &rarr; Server</td><td><code>/RequestRematch</code>, <code>/LeaveRoom</code></td><td>Rematch voting and leaving the match</td></tr>
+    <tr><td>Server &rarr; Client</td><td><code>/PlayerInfo</code>, <code>/TurnChanged</code></td><td>Which player you are and whose turn it is</td></tr>
+    <tr><td>Server &rarr; Client</td><td><code>/DiceRolled</code>, <code>/GridUpdated</code>, <code>/ScoreUpdated</code></td><td>Board state updates</td></tr>
+    <tr><td>Server &rarr; Client</td><td><code>/StartGame</code>, <code>/GameOver</code></td><td>Match start (and rematch) and the winner</td></tr>
+    <tr><td>Server &rarr; Client</td><td><code>/OpponentDisconnected</code>, <code>/OpponentReconnected</code>, <code>/OpponentLeft</code></td><td>Opponent connection state</td></tr>
+    <tr><td>Server &rarr; Client</td><td><code>/ReconnectCountdown</code>, <code>/MoveCountdown</code>, <code>/Ping</code></td><td>Timers and keep-alive</td></tr>
+  </tbody>
+</table></div>
 
-  <h2 class="sec">Features</h2>
-  <div class="group"><h3>Multiplayer</h3><ul class="clean">
-    <li>Dedicated server with automatic room creation and matchmaking</li>
-    <li>Server-authoritative game logic, so clients cannot place dice directly</li>
-    <li>Server-side validation of dice index, column index, turn order and selected die</li>
-    <li>Periodic ping from the server to detect dead connections</li>
-  </ul></div>
-  <div class="group"><h3>Reconnection &amp; match flow</h3><ul class="clean">
-    <li>Persistent reconnection token (stored in <code>PlayerPrefs</code>), so a player can rejoin their room after a disconnect</li>
-    <li>Reconnect countdown and an "opponent disconnected" window</li>
-    <li>Per-move countdown timer shown in the UI</li>
-    <li>"Opponent left" window when a player leaves on purpose</li>
-    <li>Rematch system that restarts the game when both players agree</li>
-  </ul></div>
-  <div class="group"><h3>Gameplay &amp; UI</h3><ul class="clean">
-    <li>Click-to-select dice and columns</li>
-    <li>Highlighted selected die and flashing valid columns for the active player</li>
-    <li>Live score, turn and timer display</li>
-    <li>Game over window with winner or draw</li>
-  </ul></div>
+<h2>Features</h2>
+<h3>Multiplayer</h3>
+<ul>
+  <li>Dedicated server with automatic room creation and matchmaking</li>
+  <li>Server-authoritative game logic, so clients cannot place dice directly</li>
+  <li>Server-side validation of dice index, column index, turn order and selected die</li>
+  <li>Periodic ping from the server to detect dead connections</li>
+</ul>
+<h3>Reconnection &amp; match flow</h3>
+<ul>
+  <li>Persistent reconnection token (stored in <code>PlayerPrefs</code>), so a player can rejoin their room after a disconnect</li>
+  <li>Reconnect countdown and an &ldquo;opponent disconnected&rdquo; window</li>
+  <li>Per-move countdown timer shown in the UI</li>
+  <li>&ldquo;Opponent left&rdquo; window when a player leaves on purpose</li>
+  <li>Rematch system that restarts the game when both players agree</li>
+</ul>
+<h3>Gameplay &amp; UI</h3>
+<ul>
+  <li>Click-to-select dice and columns</li>
+  <li>Highlighted selected die and flashing valid columns for the active player</li>
+  <li>Live score, turn and timer display</li>
+  <li>Game over window with winner or draw</li>
+</ul>
 
-  <h2 class="sec">Controls</h2>
-  <ul class="clean">
-    <li><strong>Left click on a die:</strong> select it</li>
-    <li><strong>Left click on a column of your grid:</strong> place the selected die</li>
-  </ul>
+<h2>Controls</h2>
+<ul>
+  <li><strong>Left click on a die:</strong> select it</li>
+  <li><strong>Left click on a column of your grid:</strong> place the selected die</li>
+</ul>
 
-  <h2 class="sec">Requirements</h2>
-  <ul class="clean">
-    <li>Unity 6000.5.3f1 or newer</li>
-    <li>Unity Input System package and TextMeshPro</li>
-    <li>.NET SDK (to build and run the console server)</li>
-  </ul>
+<h2>Requirements</h2>
+<ul>
+  <li>Unity 6000.5.3f1 or newer</li>
+  <li>Unity Input System package and TextMeshPro</li>
+  <li>.NET SDK (to build and run the console server)</li>
+</ul>
 
-  <h2 class="sec">Known issues</h2>
-  <ul class="clean">
-    <li>LAN server discovery (<code>LanDiscovery</code>, <code>LanUI</code>) is unfinished. The client currently connects to <code>ServerIP</code> (default is localhost).</li>
-  </ul>
+<h2>Known issues</h2>
+<ul>
+  <li>LAN server discovery (<code>LanDiscovery</code>, <code>LanUI</code>) is unfinished. The client currently connects to <code>ServerIP</code> (default is localhost).</li>
+</ul>
 
-  <h2 class="sec">Future improvements</h2>
-  <ul class="clean">
-    <li>Finish LAN discovery and let players pick a server from the UI</li>
-    <li>Bluetooth connection between devices</li>
-  </ul>
+<h2>Future improvements</h2>
+<ul>
+  <li>Finish LAN discovery and let players pick a server from the UI</li>
+  <li>Bluetooth connection between devices</li>
+</ul>
+  </article>
 
-  <!-- WRITE (optional): add more sections here, for example a challenge you solved in the networking.
-       <h2 class="sec">Title</h2>
-       <p>Your text...</p> -->
-
-  <p class="back"><a href="../index.html#projects">&larr; Back to all projects</a></p>
+  <p class="totop"><a href="#" id="totop">BACK TO TOP</a></p>
 </main>
 
-<footer>&copy; <span id="year"></span> Hristo Dinkov</footer>
+<footer>
+  <p class="who"><a href="../index.html#about">Hristo Dinkov &middot; Game Development Student</a></p>
+  <p><a href="mailto:hristodinkov34@gmail.com">hristodinkov34@gmail.com</a></p>
+  <p><a href="https://www.linkedin.com/in/hristo-dinkov-gamedev/">LinkedIn</a> &middot; <a href="https://github.com/hristodinkov">GitHub</a> &middot; <a href="https://icaka-xd.itch.io/">itch.io</a></p>
+</footer>
 
 <script src="../projects.js"></script>
 <script>
-  document.getElementById("year").textContent = new Date().getFullYear();
   const P = PROJECTS.find(p => p.slug === "knucklebones");
+  const ytId = url => { const m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/))([\w-]{11})/); return m ? m[1] : null; };
+  const player = (title, src, tall) => {
+    const wrap = el("div");
+    wrap.append(el("h2", "media-title", title));
+    const frame = el("div", tall ? "video tall" : "video");
+    const f = el("iframe");
+    f.src = src; f.title = title; f.loading = "lazy"; f.allowFullscreen = true;
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+    frame.append(f); wrap.append(frame);
+    return wrap;
+  };
+
   if (P) {
+    document.title = P.title + " \u2013 Hristo Dinkov";
+    document.getElementById("ptitle").textContent = P.title;
+    const sub = document.getElementById("psub");
+    if (P.subtitle) sub.textContent = P.subtitle; else sub.remove();
+    // no starting description written on the page yet: use the short text from projects.js
+    const intro = document.getElementById("intro");
+    if (!intro.querySelector("p") && P.text) intro.append(el("p", "", P.text));
+
     const facts = buildFacts(P);
-    const slot = document.getElementById("facts");
-    if (facts) slot.append(facts); else slot.remove();
+    if (facts) document.getElementById("facts").append(facts);
+
+    // buttons (YouTube links are shown as video players instead)
     const row = document.getElementById("plinks");
-    buildLinks(P).forEach(([label, href]) => { const a = el("a", "", label); a.href = href; a.target = "_blank"; a.rel = "noopener"; row.append(a); });
+    buildLinks(P).filter(([, href]) => !ytId(href)).forEach(([label, href]) => {
+      const a = el("a", "", label); a.href = href; a.target = "_blank"; a.rel = "noopener"; row.append(a);
+    });
     if (!row.children.length) row.remove();
-    if (!facts && !row.children.length) document.getElementById("panel").remove();
+
+    // the picture/GIF next to the description (the same one as on the home page card)
+    const hero = document.getElementById("hero");
+    const media = document.getElementById("showcase");
+    const noPicture = () => { hero.classList.add("no-media"); media.remove(); };
+    if (P.image) {
+      const a = el("a"); a.href = "../" + P.image; a.target = "_blank"; a.rel = "noopener";
+      const img = el("img"); img.src = "../" + P.image; img.alt = P.title + " preview";
+      img.onerror = noPicture;
+      a.append(img); media.append(a);
+    } else {
+      noPicture();
+    }
+
+    // trailer / gameplay videos and an optional playable build
+    const videos = document.getElementById("videos");
+    (P.links || []).forEach(([label, href]) => { const id = ytId(href); if (id) videos.append(player(label || "Video", "https://www.youtube-nocookie.com/embed/" + id)); });
+    if (P.play) videos.append(player("Play in your browser", P.play, true));
   }
+
+  document.getElementById("totop").addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 </script>
 </body>
 </html>

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gnome vs Hands – Hristo Dinkov</title>
-<meta name="description" content="Gnome vs Hands: a Unity game where enemy gnomes and the player's hands are driven by finite state machines.">
+<title>The Hemennekers of Amsveen – Hristo Dinkov</title>
+<meta name="description" content="The Hemennekers of Amsveen: a group game project made in Unity.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../theme.css">
-<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="page.css">
 </head>
 <body>
 
@@ -17,64 +17,122 @@
   <div class="wrap">
     <a class="brand" href="../index.html">Hristo Dinkov</a>
     <ul>
-      <li><a href="../index.html#projects">&larr; All projects</a></li>
-      <li><a href="../index.html#contact">Contact</a></li>
+      <li><a href="../index.html">HOME</a></li>
+      <li><a href="../index.html#about">ABOUT</a></li>
+      <li><a href="../index.html#projects">PROJECTS</a></li>
+      <li><a href="../index.html#contact">CONTACT</a></li>
+      <li><a class="resume" href="https://drive.google.com/file/d/1k76umz5N62BG4gwHekaELhmuWudSRFvr/view?usp=sharing" target="_blank" rel="noopener">Resume</a></li>
     </ul>
   </div>
 </nav>
 
-<main class="wrap page">
-  <header class="phead">
-    <h1>Gnome vs Hands</h1>
-    <p class="psub"></p>
+<main class="proj">
+  <header>
+    <h1 id="ptitle">The Hemennekers of Amsveen</h1>
+    <p class="sub" id="psub">A legend from the Twente region</p>
   </header>
 
-  <div class="intro">
-    <p>A Unity game where enemy gnomes and the player's hands are driven by finite state machines.</p>
-    <!-- WRITE: 2-4 sentences about the game. For example what the game is about, which game it is based on,
-         and what is special about it. Copy this pattern for each paragraph:
-         <p>Your text...</p> -->
-  </div>
-
-  <!-- Stats, Key Responsibilities and buttons come from projects.js -->
-  <section class="facts-panel" id="panel">
-    <div id="facts"></div>
-    <div class="plinks" id="plinks"></div>
+  <!-- the picture/GIF (from "image" in projects.js) sits next to the starting description -->
+  <section class="hero" id="hero">
+    <div class="hero-media" id="showcase"></div>
+    <div class="hero-text" id="intro">
+<!-- WRITE: the starting description, 2-3 short paragraphs: the story, how it plays, what is special about it.
+     It is shown next to the picture. Copy this pattern for each paragraph:
+     <p>Your text...</p>
+     Use <strong>bold</strong> for the important words.
+     Until you write something here, the short text from projects.js is shown. -->
+    </div>
   </section>
+  <hr>
 
-  <!-- WRITE: add a picture or GIF. Put the file in img/gnome-vs-hands/ and copy this line (change the file name and the text):
-       <h2 class="sec">Preview</h2>
-       <figure class="hero-fig"><img src="../img/gnome-vs-hands/preview.gif" alt="Gnome vs Hands preview"></figure> -->
+  <!-- Stats, Key Responsibilities, buttons and videos come from projects.js -->
+  <div id="facts"></div>
+  <div class="plinks" id="plinks"></div>
+  <div id="videos"></div>
+  <hr>
 
-  <!-- WRITE: how the game works / what you built. Copy this pattern as many times as you like:
-       <h2 class="sec">Gameplay</h2>
-       <p>Your text...</p>
-       or a list:
-       <ul class="clean"><li>Point one</li><li>Point two</li></ul> -->
+  <article class="post">
+<!-- WRITE: your part of the project, for example:
+     <h2>My contribution</h2>
+     <h3>Enemy AI and FSM</h3>
+     <p>What you built and how it works...</p>
+     <figure><img src="../img/TheHemennekersOfAmsveen/enemy-fsm.gif" alt="Enemy FSM"></figure>
+     <h3>Hands mechanic</h3>
+     <p>Grabbing the Hemennekers and throwing them...</p> -->
 
-  <!-- WRITE (optional): future improvements
-       <h2 class="sec">Future improvements</h2>
-       <ul class="clean"><li>...</li></ul> -->
-  <!-- The Trailer and itch.io buttons, the stats and "Key Responsibilities" are filled in from projects.js -->
+<!-- WRITE (optional): the team and what you learned as team leader
+     <h2>The team</h2>
+     <p>...</p> -->
 
-  <p class="back"><a href="../index.html#projects">&larr; Back to all projects</a></p>
+<!-- WRITE (optional): future improvements
+     <h2>Future improvements</h2>
+     <ul><li>...</li></ul> -->
+<!-- The Trailer player, the itch.io and GitHub buttons, the stats and "Key Responsibilities" come from projects.js -->
+  </article>
+
+  <p class="totop"><a href="#" id="totop">BACK TO TOP</a></p>
 </main>
 
-<footer>&copy; <span id="year"></span> Hristo Dinkov</footer>
+<footer>
+  <p class="who"><a href="../index.html#about">Hristo Dinkov &middot; Game Development Student</a></p>
+  <p><a href="mailto:hristodinkov34@gmail.com">hristodinkov34@gmail.com</a></p>
+  <p><a href="https://www.linkedin.com/in/hristo-dinkov-gamedev/">LinkedIn</a> &middot; <a href="https://github.com/hristodinkov">GitHub</a> &middot; <a href="https://icaka-xd.itch.io/">itch.io</a></p>
+</footer>
 
 <script src="../projects.js"></script>
 <script>
-  document.getElementById("year").textContent = new Date().getFullYear();
-  const P = PROJECTS.find(p => p.slug === "gnome-vs-hands");
+  const P = PROJECTS.find(p => p.slug === "theHemennekersOfAmsveen");
+  const ytId = url => { const m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/))([\w-]{11})/); return m ? m[1] : null; };
+  const player = (title, src, tall) => {
+    const wrap = el("div");
+    wrap.append(el("h2", "media-title", title));
+    const frame = el("div", tall ? "video tall" : "video");
+    const f = el("iframe");
+    f.src = src; f.title = title; f.loading = "lazy"; f.allowFullscreen = true;
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+    frame.append(f); wrap.append(frame);
+    return wrap;
+  };
+
   if (P) {
+    document.title = P.title + " \u2013 Hristo Dinkov";
+    document.getElementById("ptitle").textContent = P.title;
+    const sub = document.getElementById("psub");
+    if (P.subtitle) sub.textContent = P.subtitle; else sub.remove();
+    // no starting description written on the page yet: use the short text from projects.js
+    const intro = document.getElementById("intro");
+    if (!intro.querySelector("p") && P.text) intro.append(el("p", "", P.text));
+
     const facts = buildFacts(P);
-    const slot = document.getElementById("facts");
-    if (facts) slot.append(facts); else slot.remove();
+    if (facts) document.getElementById("facts").append(facts);
+
+    // buttons (YouTube links are shown as video players instead)
     const row = document.getElementById("plinks");
-    buildLinks(P).forEach(([label, href]) => { const a = el("a", "", label); a.href = href; a.target = "_blank"; a.rel = "noopener"; row.append(a); });
+    buildLinks(P).filter(([, href]) => !ytId(href)).forEach(([label, href]) => {
+      const a = el("a", "", label); a.href = href; a.target = "_blank"; a.rel = "noopener"; row.append(a);
+    });
     if (!row.children.length) row.remove();
-    if (!facts && !row.children.length) document.getElementById("panel").remove();
+
+    // the picture/GIF next to the description (the same one as on the home page card)
+    const hero = document.getElementById("hero");
+    const media = document.getElementById("showcase");
+    const noPicture = () => { hero.classList.add("no-media"); media.remove(); };
+    if (P.image) {
+      const a = el("a"); a.href = "../" + P.image; a.target = "_blank"; a.rel = "noopener";
+      const img = el("img"); img.src = "../" + P.image; img.alt = P.title + " preview";
+      img.onerror = noPicture;
+      a.append(img); media.append(a);
+    } else {
+      noPicture();
+    }
+
+    // trailer / gameplay videos and an optional playable build
+    const videos = document.getElementById("videos");
+    (P.links || []).forEach(([label, href]) => { const id = ytId(href); if (id) videos.append(player(label || "Video", "https://www.youtube-nocookie.com/embed/" + id)); });
+    if (P.play) videos.append(player("Play in your browser", P.play, true));
   }
+
+  document.getElementById("totop").addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 </script>
 </body>
 </html>

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../theme.css">
-<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="page.css">
 </head>
 <body>
 
@@ -17,90 +17,130 @@
   <div class="wrap">
     <a class="brand" href="../index.html">Hristo Dinkov</a>
     <ul>
-      <li><a href="../index.html#projects">&larr; All projects</a></li>
-      <li><a href="../index.html#contact">Contact</a></li>
+      <li><a href="../index.html">HOME</a></li>
+      <li><a href="../index.html#about">ABOUT</a></li>
+      <li><a href="../index.html#projects">PROJECTS</a></li>
+      <li><a href="../index.html#contact">CONTACT</a></li>
+      <li><a class="resume" href="https://drive.google.com/file/d/1k76umz5N62BG4gwHekaELhmuWudSRFvr/view?usp=sharing" target="_blank" rel="noopener">Resume</a></li>
     </ul>
   </div>
 </nav>
 
-<main class="wrap page">
-  <header class="phead">
-    <h1>Minesweeper</h1>
-    <p class="psub">Internship project at Programista</p>
+<main class="proj">
+  <header>
+    <h1 id="ptitle">Minesweeper</h1>
+    <p class="sub" id="psub">Internship project at Programista</p>
   </header>
 
-  <div class="intro">
-    <p>A small project of mine that I made during my internship at the company <strong>Programista</strong> in Plovdiv, Bulgaria. The Minesweeper includes an <strong>online database made with Firebase</strong>, 5 different difficulties and a custom difficulty.</p>
-    <!-- WRITE (optional): one or two sentences about what you did or learned during the internship. -->
-  </div>
+  <!-- the picture/GIF (from "image" in projects.js) sits next to the starting description -->
+  <section class="hero" id="hero">
+    <div class="hero-media" id="showcase"></div>
+    <div class="hero-text" id="intro">
+<p>A small project of mine that I made during my internship at the company <strong>Programista</strong> in Plovdiv, Bulgaria. The Minesweeper includes an <strong>online database made with Firebase</strong>, 5 different difficulties and a custom difficulty.</p>
+<!-- WRITE (optional): one or two sentences about what you did or learned during the internship. -->
 
-  <!-- Stats, Key Responsibilities and buttons come from projects.js -->
-  <section class="facts-panel" id="panel">
-    <div id="facts"></div>
-    <div class="plinks" id="plinks"></div>
+
+    </div>
   </section>
+  <hr>
 
-  <h2 class="sec">Preview</h2>
-  <figure class="hero-fig"><img src="../img/minesweeper/Minesweeper-Preview.gif" alt="Minesweeper preview" onerror="this.closest('figure').remove()"></figure>
-  <a class="videolink" href="https://icaka-xd.itch.io/minesweeper" target="_blank" rel="noopener">Play the build on itch.io &rarr;</a>
+  <!-- Stats, Key Responsibilities, buttons and videos come from projects.js -->
+  <div id="facts"></div>
+  <div class="plinks" id="plinks"></div>
+  <div id="videos"></div>
+  <hr>
 
-  <h2 class="sec">Layer breakdown</h2>
-<div class="step nofig">
-  <div>
-    <h3><span class="num">1.</span>Business Layer</h3>
-    <p>In this layer we define our model classes and what kind of data they keep. It holds the data for:</p>
-    <ul>
-      <li>Player</li>
-      <li>Game</li>
-      <li>Difficulty settings</li>
-    </ul>
-  </div>
-  
-</div>
-<div class="step nofig">
-  <div>
-    <h3><span class="num">2.</span>Data Layer</h3>
-    <p>In this layer we create the CRUD (Create, Read, Update, Delete) methods for our database for every class in the model. It also holds the information about the connection to the database.</p>
-  </div>
-  
-</div>
-<div class="step nofig">
-  <div>
-    <h3><span class="num">3.</span>Service Layer</h3>
-    <p>This layer holds the logic of the game: how the bombs are spawned, marked or exploded. It also manages the connection between the view and the model of the Minesweeper.</p>
-  </div>
-  
-</div>
-<div class="step nofig">
-  <div>
-    <h3><span class="num">4.</span>Presentation Layer</h3>
-    <p>This is the presenter of the game.</p>
-  </div>
-  
-</div>
+  <article class="post">
+<h2>Layer breakdown</h2>
+<div class="item">
+<h3>1. Business Layer</h3>
+<p>In this layer we define our model classes and what kind of data they keep. It holds the data for:</p><ul>
+  <li>Player</li>
+  <li>Game</li>
+  <li>Difficulty settings</li>
+</ul>
 
-  <!-- WRITE (optional): add more sections here, for example how the Firebase leaderboard works.
-       <h2 class="sec">Title</h2>
-       <p>Your text...</p> -->
+</div>
+<div class="item">
+<h3>2. Data Layer</h3>
+<p>In this layer we create the CRUD (Create, Read, Update, Delete) methods for our database for every class in the model. It also holds the information about the connection to the database.</p>
 
-  <p class="back"><a href="../index.html#projects">&larr; Back to all projects</a></p>
+</div>
+<div class="item">
+<h3>3. Service Layer</h3>
+<p>This layer holds the logic of the game: how the bombs are spawned, marked or exploded. It also manages the connection between the view and the model of the Minesweeper.</p>
+
+</div>
+<div class="item">
+<h3>4. Presentation Layer</h3>
+<p>This is the presenter of the game.</p>
+
+</div>
+  </article>
+
+  <p class="totop"><a href="#" id="totop">BACK TO TOP</a></p>
 </main>
 
-<footer>&copy; <span id="year"></span> Hristo Dinkov</footer>
+<footer>
+  <p class="who"><a href="../index.html#about">Hristo Dinkov &middot; Game Development Student</a></p>
+  <p><a href="mailto:hristodinkov34@gmail.com">hristodinkov34@gmail.com</a></p>
+  <p><a href="https://www.linkedin.com/in/hristo-dinkov-gamedev/">LinkedIn</a> &middot; <a href="https://github.com/hristodinkov">GitHub</a> &middot; <a href="https://icaka-xd.itch.io/">itch.io</a></p>
+</footer>
 
 <script src="../projects.js"></script>
 <script>
-  document.getElementById("year").textContent = new Date().getFullYear();
   const P = PROJECTS.find(p => p.slug === "minesweeper");
+  const ytId = url => { const m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/))([\w-]{11})/); return m ? m[1] : null; };
+  const player = (title, src, tall) => {
+    const wrap = el("div");
+    wrap.append(el("h2", "media-title", title));
+    const frame = el("div", tall ? "video tall" : "video");
+    const f = el("iframe");
+    f.src = src; f.title = title; f.loading = "lazy"; f.allowFullscreen = true;
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+    frame.append(f); wrap.append(frame);
+    return wrap;
+  };
+
   if (P) {
+    document.title = P.title + " \u2013 Hristo Dinkov";
+    document.getElementById("ptitle").textContent = P.title;
+    const sub = document.getElementById("psub");
+    if (P.subtitle) sub.textContent = P.subtitle; else sub.remove();
+    // no starting description written on the page yet: use the short text from projects.js
+    const intro = document.getElementById("intro");
+    if (!intro.querySelector("p") && P.text) intro.append(el("p", "", P.text));
+
     const facts = buildFacts(P);
-    const slot = document.getElementById("facts");
-    if (facts) slot.append(facts); else slot.remove();
+    if (facts) document.getElementById("facts").append(facts);
+
+    // buttons (YouTube links are shown as video players instead)
     const row = document.getElementById("plinks");
-    buildLinks(P).forEach(([label, href]) => { const a = el("a", "", label); a.href = href; a.target = "_blank"; a.rel = "noopener"; row.append(a); });
+    buildLinks(P).filter(([, href]) => !ytId(href)).forEach(([label, href]) => {
+      const a = el("a", "", label); a.href = href; a.target = "_blank"; a.rel = "noopener"; row.append(a);
+    });
     if (!row.children.length) row.remove();
-    if (!facts && !row.children.length) document.getElementById("panel").remove();
+
+    // the picture/GIF next to the description (the same one as on the home page card)
+    const hero = document.getElementById("hero");
+    const media = document.getElementById("showcase");
+    const noPicture = () => { hero.classList.add("no-media"); media.remove(); };
+    if (P.image) {
+      const a = el("a"); a.href = "../" + P.image; a.target = "_blank"; a.rel = "noopener";
+      const img = el("img"); img.src = "../" + P.image; img.alt = P.title + " preview";
+      img.onerror = noPicture;
+      a.append(img); media.append(a);
+    } else {
+      noPicture();
+    }
+
+    // trailer / gameplay videos and an optional playable build
+    const videos = document.getElementById("videos");
+    (P.links || []).forEach(([label, href]) => { const id = ytId(href); if (id) videos.append(player(label || "Video", "https://www.youtube-nocookie.com/embed/" + id)); });
+    if (P.play) videos.append(player("Play in your browser", P.play, true));
   }
+
+  document.getElementById("totop").addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 </script>
 </body>
 </html>

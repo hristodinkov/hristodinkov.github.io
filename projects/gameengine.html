@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RawEngine – Hristo Dinkov</title>
-<meta name="description" content="RawEngine: a custom C++/OpenGL game engine with a Unity-like GameObject system, SAT collision detection and post-processing.">
+<title>GameEngine – Hristo Dinkov</title>
+<meta name="description" content="GameEngine: a custom C++/OpenGL game engine with a Unity-like GameObject system, SAT collision detection and post-processing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../theme.css">
-<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="page.css">
 </head>
 <body>
 
@@ -17,129 +17,170 @@
   <div class="wrap">
     <a class="brand" href="../index.html">Hristo Dinkov</a>
     <ul>
-      <li><a href="../index.html#projects">&larr; All projects</a></li>
-      <li><a href="../index.html#contact">Contact</a></li>
+      <li><a href="../index.html">HOME</a></li>
+      <li><a href="../index.html#about">ABOUT</a></li>
+      <li><a href="../index.html#projects">PROJECTS</a></li>
+      <li><a href="../index.html#contact">CONTACT</a></li>
+      <li><a class="resume" href="https://drive.google.com/file/d/1k76umz5N62BG4gwHekaELhmuWudSRFvr/view?usp=sharing" target="_blank" rel="noopener">Resume</a></li>
     </ul>
   </div>
 </nav>
 
-<main class="wrap page">
-  <header class="phead">
-    <h1>RawEngine</h1>
-    <p class="psub">Custom C++ / OpenGL game engine</p>
+<main class="proj">
+  <header>
+    <h1 id="ptitle">GameEngine</h1>
+    <p class="sub" id="psub">Custom C++ / OpenGL game engine</p>
   </header>
 
-  <div class="intro">
-    <p>A custom <strong>C++/OpenGL</strong> game engine built from scratch, featuring a Unity-like <strong>Transform system</strong> with hierarchical GameObjects, parent&ndash;child relationships and automatic world/local matrix updates. Every object can contain models, colliders and modular logic through a flexible <strong>Behavior system</strong>, like in Unity.</p>
-    <p>The engine includes a full <strong>Separating Axis Theorem (SAT) collision pipeline</strong> combined with a high-performance <strong>Spatial Hash Grid</strong> broadphase, enabling efficient collision detection across hundreds of convex objects. A built-in <strong>benchmarking framework</strong> tracks FPS, frame time, SAT test counts and SAT timings, and exports all results directly to Excel for analysis.</p>
-    <p>Rendering is handled through a programmable <strong>OpenGL pipeline</strong> with custom shaders, an FPS-style camera and dynamic <strong>ADS lighting</strong>. The engine also supports multiple scenes, a developing <strong>post-processing</strong> pipeline (invert, grayscale, edge detection, pixelization) and a customizable ImGui interface for real-time debugging and visualization.</p>
-    <!-- WRITE (optional): one more sentence about why you built this engine or what you learned from it. -->
-  </div>
+  <!-- the picture/GIF (from "image" in projects.js) sits next to the starting description -->
+  <section class="hero" id="hero">
+    <div class="hero-media" id="showcase"></div>
+    <div class="hero-text" id="intro">
+<p>A custom <strong>C++/OpenGL</strong> game engine built from scratch, featuring a Unity-like <strong>Transform system</strong> with hierarchical GameObjects, parent&ndash;child relationships and automatic world/local matrix updates. Every object can contain models, colliders and modular logic through a flexible <strong>Behavior system</strong>, like in Unity.</p>
+<p>The engine includes a full <strong>Separating Axis Theorem (SAT) collision pipeline</strong> combined with a high-performance <strong>Spatial Hash Grid</strong> broadphase, enabling efficient collision detection across hundreds of convex objects. A built-in <strong>benchmarking framework</strong> tracks FPS, frame time, SAT test counts and SAT timings, and exports all results directly to Excel for analysis.</p>
+<p>Rendering is handled through a programmable <strong>OpenGL pipeline</strong> with custom shaders, an FPS-style camera and dynamic <strong>ADS lighting</strong>. The engine also supports multiple scenes, a developing <strong>post-processing</strong> pipeline (invert, grayscale, edge detection, pixelization) and a customizable ImGui interface for real-time debugging and visualization.</p>
+<!-- WRITE (optional): one more paragraph about why you built this engine or what you learned from it. -->
 
-  <!-- Stats, Key Responsibilities and buttons come from projects.js -->
-  <section class="facts-panel" id="panel">
-    <div id="facts"></div>
-    <div class="plinks" id="plinks"></div>
+
+    </div>
   </section>
+  <hr>
 
-  <h2 class="sec">Engine systems</h2>
-<div class="step">
-  <div>
-    <h3><span class="num">1.</span>GameObject &amp; Transform System</h3>
-    <p>Core entity system supporting parent&ndash;child hierarchies, world/local transforms and automatic model matrix updates. Every object can contain a model, a collider, multiple behaviors and multiple children.</p>
-  </div>
-  <figure><img src="../img/rawengine/GO_showcase.gif" alt="GameObject &amp; Transform System" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+  <!-- Stats, Key Responsibilities, buttons and videos come from projects.js -->
+  <div id="facts"></div>
+  <div class="plinks" id="plinks"></div>
+  <div id="videos"></div>
+  <hr>
+
+  <article class="post">
+<h2>Engine systems</h2>
+<div class="item">
+<h3>1. GameObject &amp; Transform System</h3>
+<p>Core entity system supporting parent&ndash;child hierarchies, world/local transforms and automatic model matrix updates. Every object can contain a model, a collider, multiple behaviors and multiple children.</p>
+<figure><img src="../img/GameEngine/GO_showcase.gif" alt="1. GameObject &amp; Transform System" loading="lazy" onerror="this.closest('figure').remove()"></figure>
 </div>
-<div class="step">
-  <div>
-    <h3><span class="num">2.</span>Behavior System</h3>
-    <p>Component-like scripts (Translate, Rotate, SinMovement, custom behaviors) that update every frame. Behaviors are modular and attachable to any GameObject.</p>
-  </div>
-  <figure><img src="../img/rawengine/behaviour_showcase.gif" alt="Behavior System" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+<div class="item">
+<h3>2. Behavior System</h3>
+<p>Component-like scripts (Translate, Rotate, SinMovement, custom behaviors) that update every frame. Behaviors are modular and attachable to any GameObject.</p>
+<figure><img src="../img/GameEngine/behaviour_showcase.gif" alt="2. Behavior System" loading="lazy" onerror="this.closest('figure').remove()"></figure>
 </div>
-<div class="step">
-  <div>
-    <h3><span class="num">3.</span>Rendering Pipeline (OpenGL)</h3>
-    <p>Shader loading, compilation, linking, uniform management, MVP matrix setup, texture binding and model rendering. Includes a controllable camera with WASD movement and mouse rotation.</p>
-  </div>
-  <figure><img src="../img/rawengine/camera_showcase.gif" alt="Rendering Pipeline (OpenGL)" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+<div class="item">
+<h3>3. Rendering Pipeline (OpenGL)</h3>
+<p>Shader loading, compilation, linking, uniform management, MVP matrix setup, texture binding and model rendering. Includes a controllable camera with WASD movement and mouse rotation.</p>
+<figure><img src="../img/GameEngine/camera_showcase.gif" alt="3. Rendering Pipeline (OpenGL)" loading="lazy" onerror="this.closest('figure').remove()"></figure>
 </div>
-<div class="step">
-  <div>
-    <h3><span class="num">4.</span>Convex Collision System (SAT)</h3>
-    <p>Full Separating Axis Theorem implementation: face normals, edge cross-products, axis projection and overlap testing. Works with any convex mesh.</p>
-  </div>
-  <figure><img src="../img/rawengine/cubes_noGrid.gif" alt="Convex Collision System (SAT)" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+<div class="item">
+<h3>4. Convex Collision System (SAT)</h3>
+<p>Full Separating Axis Theorem implementation: face normals, edge cross-products, axis projection and overlap testing. Works with any convex mesh.</p>
+<figure><img src="../img/GameEngine/cubes_noGrid.gif" alt="4. Convex Collision System (SAT)" loading="lazy" onerror="this.closest('figure').remove()"></figure>
 </div>
-<div class="step">
-  <div>
-    <h3><span class="num">5.</span>Spatial Hash Grid</h3>
-    <p>Hashes objects into 3D grid cells to drastically reduce SAT calls. Only nearby objects are tested. Essential for scaling to thousands of objects.</p>
-  </div>
-  <figure><img src="../img/rawengine/cubes_withGrid.gif" alt="Spatial Hash Grid" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+<div class="item">
+<h3>5. Spatial Hash Grid</h3>
+<p>Hashes objects into 3D grid cells to drastically reduce SAT calls. Only nearby objects are tested. Essential for scaling to thousands of objects.</p>
+<figure><img src="../img/GameEngine/cubes_withGrid.gif" alt="5. Spatial Hash Grid" loading="lazy" onerror="this.closest('figure').remove()"></figure>
 </div>
-<div class="step">
-  <div>
-    <h3><span class="num">6.</span>Scene &amp; SceneManager</h3>
-    <p>Supports multiple scenes, active scene switching and object spawning.</p>
-  </div>
-  <figure><img src="../img/rawengine/scene_switch.gif" alt="Scene &amp; SceneManager" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+<div class="item">
+<h3>6. Scene &amp; SceneManager</h3>
+<p>Supports multiple scenes, active scene switching and object spawning.</p>
+<figure><img src="../img/GameEngine/scene_switch.gif" alt="6. Scene &amp; SceneManager" loading="lazy" onerror="this.closest('figure').remove()"></figure>
 </div>
-<div class="step">
-  <div>
-    <h3><span class="num">7.</span>ADS Lighting</h3>
-    <p>Ambient&ndash;Diffuse&ndash;Specular lighting system for dynamic scene illumination.</p>
-  </div>
-  <figure><img src="../img/rawengine/light.gif" alt="ADS Lighting" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+<div class="item">
+<h3>7. ADS Lighting</h3>
+<p>Ambient&ndash;Diffuse&ndash;Specular lighting system for dynamic scene illumination.</p>
+<figure><img src="../img/GameEngine/light.gif" alt="7. ADS Lighting" loading="lazy" onerror="this.closest('figure').remove()"></figure>
 </div>
-<div class="step">
-  <div>
-    <h3><span class="num">8.</span>Post-Processing</h3>
-    <p>Supports invert, grayscale, edge detection and pixelization effects.</p>
-  </div>
-  <figure><img src="../img/rawengine/post_processing.gif" alt="Post-Processing" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+<div class="item">
+<h3>8. Post-Processing</h3>
+<p>Supports invert, grayscale, edge detection and pixelization effects.</p>
+<figure><img src="../img/GameEngine/post_processing.gif" alt="8. Post-Processing" loading="lazy" onerror="this.closest('figure').remove()"></figure>
 </div>
 
-  <h2 class="sec">Built with</h2>
-  <ul class="clean">
-    <li><strong>GLFW</strong> &ndash; window and input</li>
-    <li><strong>GLM</strong> &ndash; math</li>
-    <li><strong>ImGui</strong> &ndash; debug UI</li>
-    <li><strong>xlnt</strong> &ndash; Excel export for the benchmarks</li>
-    <li><strong>GLAD</strong> &ndash; OpenGL loader</li>
-    <li>Developed in <strong>C++</strong> with CLion, CMake and vcpkg</li>
-  </ul>
+<h2>Built with</h2>
+<ul>
+  <li><strong>GLFW</strong> &ndash; window and input</li>
+  <li><strong>GLM</strong> &ndash; math</li>
+  <li><strong>ImGui</strong> &ndash; debug UI</li>
+  <li><strong>xlnt</strong> &ndash; Excel export for the benchmarks</li>
+  <li><strong>GLAD</strong> &ndash; OpenGL loader</li>
+  <li>Developed in <strong>C++</strong> with CLion, CMake and vcpkg</li>
+</ul>
 
-  <h2 class="sec">Future improvements</h2>
-  <ol class="clean">
-    <li>Visible hierarchy</li>
-    <li>Scene and Camera view</li>
-    <li>Concave collision detection</li>
-  </ol>
+<h2>Future improvements</h2>
+<ol>
+  <li>Visible hierarchy</li>
+  <li>Scene and Camera view</li>
+  <li>Concave collision detection</li>
+</ol>
 
-  <!-- WRITE (optional): add more sections here, for example benchmark results, a challenge you solved,
-       or what you would do differently. Copy this pattern:
-       <h2 class="sec">Title</h2>
-       <p>Your text...</p> -->
+<!-- WRITE (optional): add more sections here, for example benchmark results or a challenge you solved.
+     <h2>Title</h2>
+     <p>Your text...</p>
+     <figure><img src="../img/GameEngine/your-picture.gif" alt="what it shows"></figure> -->
+  </article>
 
-  <p class="back"><a href="../index.html#projects">&larr; Back to all projects</a></p>
+  <p class="totop"><a href="#" id="totop">BACK TO TOP</a></p>
 </main>
 
-<footer>&copy; <span id="year"></span> Hristo Dinkov</footer>
+<footer>
+  <p class="who"><a href="../index.html#about">Hristo Dinkov &middot; Game Development Student</a></p>
+  <p><a href="mailto:hristodinkov34@gmail.com">hristodinkov34@gmail.com</a></p>
+  <p><a href="https://www.linkedin.com/in/hristo-dinkov-gamedev/">LinkedIn</a> &middot; <a href="https://github.com/hristodinkov">GitHub</a> &middot; <a href="https://icaka-xd.itch.io/">itch.io</a></p>
+</footer>
 
 <script src="../projects.js"></script>
 <script>
-  document.getElementById("year").textContent = new Date().getFullYear();
-  const P = PROJECTS.find(p => p.slug === "rawengine");
+  const P = PROJECTS.find(p => p.slug === "gameengine");
+  const ytId = url => { const m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/))([\w-]{11})/); return m ? m[1] : null; };
+  const player = (title, src, tall) => {
+    const wrap = el("div");
+    wrap.append(el("h2", "media-title", title));
+    const frame = el("div", tall ? "video tall" : "video");
+    const f = el("iframe");
+    f.src = src; f.title = title; f.loading = "lazy"; f.allowFullscreen = true;
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+    frame.append(f); wrap.append(frame);
+    return wrap;
+  };
+
   if (P) {
+    document.title = P.title + " \u2013 Hristo Dinkov";
+    document.getElementById("ptitle").textContent = P.title;
+    const sub = document.getElementById("psub");
+    if (P.subtitle) sub.textContent = P.subtitle; else sub.remove();
+    // no starting description written on the page yet: use the short text from projects.js
+    const intro = document.getElementById("intro");
+    if (!intro.querySelector("p") && P.text) intro.append(el("p", "", P.text));
+
     const facts = buildFacts(P);
-    const slot = document.getElementById("facts");
-    if (facts) slot.append(facts); else slot.remove();
+    if (facts) document.getElementById("facts").append(facts);
+
+    // buttons (YouTube links are shown as video players instead)
     const row = document.getElementById("plinks");
-    buildLinks(P).forEach(([label, href]) => { const a = el("a", "", label); a.href = href; a.target = "_blank"; a.rel = "noopener"; row.append(a); });
+    buildLinks(P).filter(([, href]) => !ytId(href)).forEach(([label, href]) => {
+      const a = el("a", "", label); a.href = href; a.target = "_blank"; a.rel = "noopener"; row.append(a);
+    });
     if (!row.children.length) row.remove();
-    if (!facts && !row.children.length) document.getElementById("panel").remove();
+
+    // the picture/GIF next to the description (the same one as on the home page card)
+    const hero = document.getElementById("hero");
+    const media = document.getElementById("showcase");
+    const noPicture = () => { hero.classList.add("no-media"); media.remove(); };
+    if (P.image) {
+      const a = el("a"); a.href = "../" + P.image; a.target = "_blank"; a.rel = "noopener";
+      const img = el("img"); img.src = "../" + P.image; img.alt = P.title + " preview";
+      img.onerror = noPicture;
+      a.append(img); media.append(a);
+    } else {
+      noPicture();
+    }
+
+    // trailer / gameplay videos and an optional playable build
+    const videos = document.getElementById("videos");
+    (P.links || []).forEach(([label, href]) => { const id = ytId(href); if (id) videos.append(player(label || "Video", "https://www.youtube-nocookie.com/embed/" + id)); });
+    if (P.play) videos.append(player("Play in your browser", P.play, true));
   }
+
+  document.getElementById("totop").addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 </script>
 </body>
 </html>
