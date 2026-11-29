@@ -1,5 +1,23 @@
-
 const PROJECTS = [
+  {
+    slug: "ski-vr",
+    title: "SkiR – Ski VR Simulation",
+    subtitle: "",
+    image: "img/SkiVR/VRShowcaseWithoutVRGlasses.gif",
+    text: "A VR ski simulation for the Meta Quest 3, built in Unity to support research on attention-aware AR systems for skiing.",
+    stats: {
+      Type: "University project",
+      Engine: "Unity + Meta Quest 3",
+      Year: "2026",                               
+      Team: "1 engineer, 3 designers",                               
+      Duration: "Ongoing"                           
+    },
+    did: [
+      "Swing boost and lean boost", "Ski physics", "Ski Turning", "VR integration in Unity"
+    ],
+    github: "https://github.com/hristodinkov/SkiR/tree/main",                                
+    links: [["Showcase video", "https://youtu.be/iRqS5ggw594"]]
+  },
   {
     slug: "gameengine",                         // page: projects/rawengine.html
     title: "GameEngine",
@@ -7,7 +25,7 @@ const PROJECTS = [
     image: "img/GameEngine/WebsiteBackground.gif",    
     text: "A game engine built from scratch in C++ and OpenGL, with a Unity-like GameObject and behavior system, SAT collision detection, post-processing and ADS lighting.",
     stats: {
-      Type: "School project",                                // WRITE: e.g. "Personal project" or "School project"
+      Type: "University project",                               
       Engine: "Custom (C++ / OpenGL)",
       Year: "2025-2026",                                // WRITE: e.g. "2025-2026"
       Team: "Solo",                                // WRITE: e.g. "Solo"
@@ -19,85 +37,6 @@ const PROJECTS = [
     github: "https://github.com/hristodinkov/GameEngine",                               
     links: []                                 
   }, 
-  {
-    slug: "dungeon-generator",
-    title: "Dungeon Generator",
-    subtitle: "Procedural dungeon generation in Unity",
-    image: "img/DungeonGenerator/dungeon.gif",
-        fit: "cover",
-    position: "50% 65%",
-    text: "A procedural dungeon generator using Binary Space Partitioning, a room graph, marching squares walls and BFS floor filling.",
-    stats: {
-      Type: "School project",                                // WRITE: e.g. "Personal project"
-      Engine: "Unity",
-      Year: "2025",                                // WRITE
-      Team: "Solo",                                // WRITE
-      Duration: "3 months"                             // WRITE
-    },
-    did: [
-      "Spliting of the rooms", "A room graph to prevent looping inside the dungeon", "marching squares walls", "BFS floor filling", "Dijkstra Pathfinding(in progress)"
-    ],
-    github: "https://github.com/hristodinkov/DungeonGenerator",
-    links: []
-  },
-  {
-    slug: "knucklebones",
-    title: "Knucklebones",
-    subtitle: "Online multiplayer dice game",
-    image: "img/Knucklebones/KnucklebonesShowcase.gif",
-    text: "A two-player, turn-based dice game in Unity with a server-authoritative C# console server, using OSC messages over TCP.",
-    stats: {
-      Type: "School Project/Personal project",                                
-      Engine: "Unity + C# console server",
-      Year: "2026",                                
-      Team: "Solo",                                
-      Duration: "2 months"                             
-    },
-    did: [
-      "MVC", "server-authoritative multiplayer architecture","reconection" ,"game rooms","C# server console"  
-    ],
-    github: "https://github.com/hristodinkov/Knucklebones",                                
-    links: [["Gameplay video", "https://youtu.be/gObpI6FQbgk"]]
-  },
- 
-  {
-    slug: "dungeon-crawler",
-    title: "Dungeon Crawler",
-    subtitle: "Design patterns in Unity",
-    image: "img/DungeonCrawler/dungeon_enemies.gif",
-    text: "My own Unity game, made to explore design patterns: FSM-driven enemies, a global EventBus, ScriptableObject data, Observer and Factory patterns.",
-    stats: {
-      Type: "Personal project",
-      Engine: "Unity",
-      Year: "2025",                                
-      Team: "Solo",                                
-      Duration: "2-3 months"
-    },
-    did: [
-      "FSM-driven enemies", "EventBus", "ScriptableObject data", "Observer patterns","Factory Pattern"
-    ],
-    github: "https://github.com/hristodinkov/Dungeon_crawler_project",
-    links: []
-  },
-  {
-    slug: "minesweeper",
-    title: "Minesweeper",
-    subtitle: "Internship project at Programista",
-    image: "img/Mines/Mines.gif",
-    text: "A Minesweeper with an online Firebase database, five difficulties and a custom difficulty, made during my internship in Plovdiv, Bulgaria.",
-    stats: {
-      Type: "Internship project",
-      Engine: "Windows Form application",                            
-      Year: "2023",                              
-      Team: "3 engineers",                                // WRITE
-      Duration: "2 months"                             // WRITE
-    },
-    did: [
-      "Logic of the game", "Connecting the view with the game logic"
-    ],
-    github: "https://github.com/hristodinkov/Minesweeper",                               
-    links: [["Play on itch.io", "https://icaka-xd.itch.io/minesweeper"]]
-  },
   {
     slug: "theHemennekersOfAmsveen",
     title: "The Hemennekers of Amsveen",
@@ -119,27 +58,89 @@ const PROJECTS = [
       ["Trailer", "https://www.youtube.com/watch?v=9zp2X2war_U"],                      
       ["Play on itch.io", "https://solthi.itch.io/the-hemennekes-of-aamsveen"]          
     ]
-  }
-  // },
-  // {
-  //   slug: "ski-vr",
-  //   title: "Ski VR Simulation (SkiR)",
-  //   subtitle: "USTP Sankt Pölten",
-  //   image: "img/ski-vr/preview.png",           // WRITE: put a picture or GIF at this path
-  //   text: "A ski simulation built to explore VR and AR technologies.",   // WRITE: improve this description when your README is ready
-  //   stats: {
-  //     Type: "University project",
-  //     Engine: "",                              // WRITE
-  //     Year: "",                                // WRITE
-  //     Team: "",                                // WRITE
-  //     Duration: ""                             // WRITE
-  //   },
-  //   did: [
-  //     // WRITE: what YOU did on this project
-  //   ],
-  //   github: "",                                // WRITE (optional)
-  //   links: []
-  // }
+  },
+  {
+    slug: "dungeon-generator",
+    title: "Dungeon Generator",
+    subtitle: "Procedural dungeon generation in Unity",
+    image: "img/DungeonGenerator/dungeon.gif",
+        fit: "cover",
+    position: "50% 65%",
+    text: "A procedural dungeon generator using Binary Space Partitioning, a room graph, marching squares walls and BFS floor filling.",
+    stats: {
+      Type: "University project",                              
+      Engine: "Unity",
+      Year: "2025",                              
+      Team: "Solo",                              
+      Duration: "3 months"                            
+    },
+    did: [
+      "Spliting of the rooms", "A room graph to prevent looping inside the dungeon", "marching squares walls", "BFS floor filling", "Dijkstra Pathfinding(in progress)"
+    ],
+    github: "https://github.com/hristodinkov/DungeonGenerator",
+    links: []
+  },
+  
+ 
+  {
+    slug: "dungeon-crawler",
+    title: "Dungeon Crawler",
+    subtitle: "Design patterns in Unity",
+    image: "img/DungeonCrawler/dungeon_enemies.gif",
+    text: "My own Unity game, made to explore design patterns: FSM-driven enemies, a global EventBus, ScriptableObject data, Observer and Factory patterns.",
+    stats: {
+      Type: "University project",
+      Engine: "Unity",
+      Year: "2025",                                
+      Team: "Solo",                                
+      Duration: "2-3 months"
+    },
+    did: [
+      "FSM-driven enemies", "EventBus", "ScriptableObject data", "Observer patterns","Factory Pattern"
+    ],
+    github: "https://github.com/hristodinkov/Dungeon_crawler_project",
+    links: []
+  },
+  {
+    slug: "knucklebones",
+    title: "Knucklebones",
+    subtitle: "Online multiplayer dice game",
+    image: "img/Knucklebones/KnucklebonesShowcase.gif",
+    text: "A two-player, turn-based dice game in Unity with a server-authoritative C# console server, using OSC messages over TCP.",
+    stats: {
+      Type: "University project/Personal project",                                
+      Engine: "Unity + C# console server",
+      Year: "2026",                                
+      Team: "Solo",                                
+      Duration: "2 months"                             
+    },
+    did: [
+      "MVC", "server-authoritative multiplayer architecture","reconection" ,"game rooms","C# server console"  
+    ],
+    github: "https://github.com/hristodinkov/Knucklebones",                                
+    links: [["Gameplay video", "https://youtu.be/gObpI6FQbgk"]]
+  },
+  {
+    slug: "minesweeper",
+    title: "Minesweeper",
+    subtitle: "Internship project at Programista",
+    image: "img/Mines/Mines.gif",
+    text: "A Minesweeper with an online Firebase database, five difficulties and a custom difficulty, made during my internship in Plovdiv, Bulgaria.",
+    stats: {
+      Type: "Internship project",
+      Engine: "Windows Form application",                            
+      Year: "2023",                              
+      Team: "3 engineers",                                // WRITE
+      Duration: "2 months"                             // WRITE
+    },
+    did: [
+      "Logic of the game", "Connecting the view with the game logic"
+    ],
+    github: "https://github.com/hristodinkov/Minesweeper",                               
+    links: [["Play on itch.io", "https://icaka-xd.itch.io/minesweeper"]]
+  },
+  
+  
 ];
 
 /* ---------------- helpers used by the home page and the project pages ---------------- */

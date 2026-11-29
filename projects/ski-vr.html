@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkiR – Ski VR Simulation – Hristo Dinkov</title>
+<meta name="description" content="SkiR: a VR ski simulation for the Meta Quest 3, built in Unity at USTP Sankt Pölten to support research on attention-aware AR systems for skiing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+
+<div id="site-nav"></div>
+
+<main class="proj">
+  <header>
+    <h1 id="ptitle">SkiR &ndash; Ski VR Simulation</h1>
+    <p class="sub" id="psub">USTP Sankt P&ouml;lten</p>
+  </header>
+
+
+  <section class="hero" id="hero">
+    <div class="hero-media" id="showcase"></div>
+    <div class="hero-text" id="intro">
+<p><strong>SkiR</strong> is a <strong>virtual reality</strong> ski simulation built in Unity (URP) for the <strong>Meta Quest 3</strong> at USTP Sankt P&ouml;lten. You ski down a virtual slope, turn with the controllers and boost by swinging your arms like ski poles. The project is still in early development.</p>
+<p>It supports ongoing research on <strong>attention-aware AR systems for skiing</strong>. Testing on a real mountain is difficult, unsafe and hard to repeat, so SkiR lets researchers control <strong>traffic, visibility and distractions</strong> inside the game. They can run the same test again and again under exact, known conditions to study <strong>attention and reaction time</strong> in a fast environment.</p>
+<!-- WRITE (optional): one more sentence about your part in the research project. -->
+    </div>
+  </section>
+  <hr>
+
+  <!-- Stats, Key Responsibilities, buttons and videos come from projects.js -->
+  <div id="facts"></div>
+  <div class="plinks" id="plinks"></div>
+  <div id="videos"></div>
+  <hr>
+
+  <article class="post">
+<style>
+  /* only for this page */
+  .stage.nopic, .stage.nopic:nth-child(even) { grid-template-columns: 44px minmax(0, 1fr); grid-template-areas: "num text"; }
+  .ctrl { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+  .ctrl .box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .ctrl h3 { margin: 0 0 10px; font-size: 1.15rem; }
+  .post .ctrl ul { list-style: none; padding: 0; margin: 0; }
+  .ctrl li { margin: 10px 0; color: var(--muted); }
+  kbd { display: inline-block; min-width: 2em; padding: 1px 8px; text-align: center; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; background: var(--nav); color: var(--text); font-family: inherit; font-size: .85em; margin-right: 6px; }
+  @media (max-width: 760px) { .ctrl { grid-template-columns: 1fr; } }
+</style>
+
+<h2>How the simulation works</h2>
+<ol class="stages">
+<li class="stage"><span class="num">1</span><div class="stage-text"><h3>Player Controller</h3><p>A <strong>Rigidbody</strong>-based ski that turns by rotating and redirecting its velocity, so the ski keeps going where it points. Turning also slows the player a little, a ground check decides when movement is allowed, and a speed cap keeps the player in a controllable range.</p></div><figure><img src="../img/SkiVR/turning.gif" alt="Player Controller" loading="lazy" onerror="this.closest('figure').remove()"></figure></li>
+<li class="stage"><span class="num">2</span><div class="stage-text"><h3>Swing Boost (VR)</h3><p>The player grips both controllers and swings both hands downward at the same time, like pushing with ski poles. The hand speed is measured relative to the head, so walking or moving the whole body does not trigger a boost.</p></div><figure><img src="../img/SkiVR/Boosting2.gif" alt="Swing Boost (VR)" loading="lazy" onerror="this.closest('figure').remove()"></figure></li>
+<li class="stage"><span class="num">3</span><div class="stage-text"><h3>Lean Boost (VR)</h3><p>Leaning the head forward while going downhill adds a small forward acceleration. The neutral head position adapts over time, so slowly drifting forward does not count as a lean.</p></div><figure><img src="../img/SkiVR/LeanBoost.gif" alt="Lean Boost (VR)" loading="lazy" onerror="this.closest('figure').remove()"></figure></li>
+<li class="stage nopic"><span class="num">4</span><div class="stage-text"><h3>Ski Grip</h3><p>Simulates ski edges. Sideways speed is cancelled up to a maximum force, and the more the skis point away from the travel direction, the more speed is lost, like a hockey stop. It uses the ground normal, so it also works on slopes.</p></div></li>
+<li class="stage nopic"><span class="num">5</span><div class="stage-text"><h3>Ski Stabilizer</h3><p>Levels the ski in the air, limits how far it can tilt so the player cannot flip over, and pushes the player back up if the ski clips through the ground.</p></div></li>
+</ol>
+
+<h2>Controls</h2>
+<figure><img src="../img/SkiVR/controls.png" alt="SkiR controls overview" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+<div class="ctrl">
+  <div class="box">
+    <h3>PC</h3>
+    <ul>
+      <li><kbd>A</kbd> Turn left</li>
+      <li><kbd>D</kbd> Turn right</li>
+      <li><kbd>Space</kbd> Boost</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>VR (Meta Quest 3)</h3>
+    <ul>
+      <li><strong>Left / right trigger</strong> &mdash; turn left / right</li>
+      <li><strong>Grip both controllers and swing both hands down</strong> &mdash; boost</li>
+      <li><strong>Lean your head forward while going downhill</strong> &mdash; extra speed</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Features</h2>
+<h3>Movement</h3>
+<ul>
+  <li>Rigidbody-based skiing with velocity-preserving turns</li>
+  <li>Turn braking, so sharp turns cost speed</li>
+  <li>Maximum speed limit and ground detection</li>
+</ul>
+<h3>VR boost controls</h3>
+<ul>
+  <li>Swing both hands downward to boost</li>
+  <li>Lean the head forward to gain speed downhill</li>
+  <li>Boost cooldown to prevent spamming</li>
+</ul>
+<h3>Ski physics</h3>
+<ul>
+  <li>Edge grip that stops sideways sliding</li>
+  <li>Skidding that slows the player when the skis point away from the travel direction</li>
+</ul>
+
+<h2>Requirements</h2>
+<ul>
+  <li>Unity version 6000.3.24f1 or above</li>
+  <li>Meta Quest 3 + OpenXR</li>
+</ul>
+
+<h2>Installation</h2>
+<ol>
+  <li>Clone the repository</li>
+  <li>Open the project in Unity</li>
+  <li>Connect your headset through Link</li>
+  <li>Open the main scene: <code>Assets/Scene/MainMenu</code></li>
+  <li>Press Play</li>
+</ol>
+
+<h2>Future improvements</h2>
+<ul>
+  <li>Adding NPCs as distractions on the slope</li>
+  <li>Adding sound distractions</li>
+  <li>Adding changing weather and visibility conditions</li>
+</ul>
+
+<!-- WRITE (optional): add more sections here, for example the research results or a challenge you solved.
+     <h2>Title</h2>
+     <p>Your text...</p>
+     <figure><img src="../img/SkiVR/your-picture.gif" alt="what it shows"></figure> -->
+  </article>
+
+  <p class="totop"><a href="#" id="totop">BACK TO TOP</a></p>
+</main>
+
+<div id="site-footer"></div>
+<script src="../layout.js"></script>
+
+<script src="../projects.js"></script>
+<script>
+  const P = PROJECTS.find(p => p.slug === "ski-vr");
+  const ytId = url => { const m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/))([\w-]{11})/); return m ? m[1] : null; };
+  const player = (title, src, tall) => {
+    const wrap = el("div");
+    wrap.append(el("h2", "media-title", title));
+    const frame = el("div", tall ? "video tall" : "video");
+    const f = el("iframe");
+    f.src = src; f.title = title; f.loading = "lazy"; f.allowFullscreen = true;
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+    frame.append(f); wrap.append(frame);
+    return wrap;
+  };
+
+  if (P) {
+    document.title = P.title + " \u2013 Hristo Dinkov";
+    document.getElementById("ptitle").textContent = P.title;
+    const sub = document.getElementById("psub");
+    if (P.subtitle) sub.textContent = P.subtitle; else sub.remove();
+    // no starting description written on the page yet: use the short text from projects.js
+    const intro = document.getElementById("intro");
+    if (!intro.querySelector("p") && P.text) intro.append(el("p", "", P.text));
+
+    const facts = buildFacts(P);
+    if (facts) document.getElementById("facts").append(facts);
+
+    // buttons (YouTube links are shown as video players instead)
+    const row = document.getElementById("plinks");
+    buildLinks(P).filter(([, href]) => !ytId(href)).forEach(([label, href]) => {
+      const a = el("a", "", label); a.href = href; a.target = "_blank"; a.rel = "noopener"; row.append(a);
+    });
+    if (!row.children.length) row.remove();
+
+    // the picture/GIF next to the description (the same one as on the home page card)
+    const hero = document.getElementById("hero");
+    const media = document.getElementById("showcase");
+    const noPicture = () => { hero.classList.add("no-media"); media.remove(); };
+    if (P.image) {
+      const a = el("a"); a.href = "../" + P.image; a.target = "_blank"; a.rel = "noopener";
+      const img = el("img"); img.src = "../" + P.image; img.alt = P.title + " preview";
+      img.onerror = noPicture;
+      a.append(img); media.append(a);
+    } else {
+      noPicture();
+    }
+
+    // trailer / gameplay videos and an optional playable build
+    const videos = document.getElementById("videos");
+    (P.links || []).forEach(([label, href]) => { const id = ytId(href); if (id) videos.append(player(label || "Video", "https://www.youtube-nocookie.com/embed/" + id)); });
+    if (P.play) videos.append(player("Play in your browser", P.play, true));
+  }
+
+  document.getElementById("totop").addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+</script>
+</body>
+</html>
