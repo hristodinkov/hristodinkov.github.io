@@ -1,16 +1,3 @@
-/* Project pages in the style of a portfolio case study (colours come from ../theme.css) */
-.wrap { max-width: 1050px; margin: 0 auto; padding: 0 24px; }
-
-/* top bar */
-nav { position: fixed; inset: 0 0 auto 0; z-index: 10; background: var(--nav); border-bottom: 1px solid var(--line); }
-nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
-nav .brand { font-family: "Space Grotesk", sans-serif; font-weight: 700; color: var(--text); text-decoration: none; font-size: 1.1rem; }
-nav ul { list-style: none; display: flex; align-items: center; gap: 22px; margin: 0; padding: 0; }
-nav ul a { color: var(--muted); text-decoration: none; font-size: .92rem; letter-spacing: .04em; transition: color .2s; }
-nav ul a:hover, nav ul a:focus-visible { color: var(--accent); }
-nav ul a.resume { color: var(--accent); border: 1.5px solid var(--accent); padding: 4px 16px; border-radius: 999px; }
-nav ul a.resume:hover { background: var(--accent); color: var(--ink); }
-
 /* header */
 main.proj { max-width: 900px; margin: 0 auto; padding: 108px 24px 40px; }
 .proj h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
@@ -71,13 +58,6 @@ table.t tbody tr:nth-child(even) { background: rgba(255,255,255,.03); }
 .totop a { display: inline-block; padding: 10px 30px; border: 1.5px solid var(--accent); border-radius: 999px; color: var(--accent); text-decoration: none; font-weight: 500; letter-spacing: .06em; transition: background .2s, color .2s; }
 .totop a:hover { background: var(--accent); color: var(--ink); }
 
-/* footer */
-footer { background: var(--deep); text-align: center; color: var(--muted); padding: 36px 24px 44px; margin-top: 40px; border-top: 1px solid var(--line); }
-footer p { margin: 4px 0; }
-footer a { color: var(--text); text-decoration: none; }
-footer a:hover { color: var(--accent); }
-footer .who { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; }
-
 @media (max-width: 760px) {
   .cols { grid-template-columns: 1fr; gap: 20px; }
   .col, .col:first-child, .col:last-child { padding: 0; }
@@ -85,8 +65,6 @@ footer .who { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-s
   .dlist { columns: 1; }
   .pair { grid-template-columns: 1fr; }
   .video.tall { height: 480px; }
-  nav ul { gap: 12px; }
-  nav ul a { font-size: .8rem; }
 }
 
 /* ---------- picture next to the starting description ---------- */

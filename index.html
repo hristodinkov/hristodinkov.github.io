@@ -10,24 +10,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css">
 <style>
+  /* the header (nav), footer and .wrap styles are in theme.css, the HTML for them is in layout.js */
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body { margin: 0; background: var(--bg); color: var(--text); font-family: "IBM Plex Sans", system-ui, sans-serif; line-height: 1.65; }
   h1, h2, h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.1; margin: 0; }
   a { color: var(--accent); }
   a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .wrap { max-width: 1050px; margin: 0 auto; padding: 0 24px; }
-
-  /* nav */
-  nav { position: fixed; inset: 0 0 auto 0; z-index: 10; background: var(--nav); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
-  nav .brand { font-family: "Space Grotesk", sans-serif; font-weight: 700; color: var(--text); text-decoration: none; font-size: 1.1rem; }
-  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
-  nav ul a { color: rgba(232,236,241,.8); text-decoration: none; transition: color .2s; }
-  nav ul a:hover, nav ul a:focus-visible { color: var(--accent); }
 
   /* hero */
-    #home { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; background: linear-gradient(rgba(15,23,32,.65), rgba(15,23,32,.65)), url("img/GameEngine/WebsiteBackground.gif") center / cover no-repeat; }
+  #home { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; background: linear-gradient(rgba(15,23,32,.65), rgba(15,23,32,.65)), url("img/GameEngine/WebsiteBackground.gif") center / cover no-repeat; }
   .hero { position: relative; }
   .hero h1 { font-size: clamp(2.8rem, 9vw, 6rem); }
   .grad { color: var(--accent); }
@@ -60,7 +52,7 @@
   .badge::after { content: attr(data-name); position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--line); color: var(--text); padding: 4px 10px; border-radius: 6px; font-size: .8rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
   .badge:hover::after, .badge:focus-visible::after { opacity: 1; }
 
-    /* projects: two cards per row, picture on top, details below */
+  /* projects: two cards per row, picture on top, details below */
   #projects .wrap { max-width: 1300px; padding: 0 40px; }
   #projects h2, .grid { width: min(100%, 1220px); margin-inline: auto; }
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
@@ -93,19 +85,17 @@
   /* contact */
   #contact { background: var(--deep); color: var(--text); }
   .contact p { color: rgba(232,236,241,.85); max-width: 52ch; }
+  .contact .email { font-family: "Space Grotesk", sans-serif; font-size: 1.4rem; color: var(--accent); user-select: all; margin: 20px 0 0; }
   .contact .links { display: flex; flex-wrap: wrap; margin-top: 20px; }
-  #contact .btn.primary { background: var(--accent); color: var(--ink); }
-  #contact .btn.primary:hover { background: var(--text); }
   #contact .btn.ghost { border-color: rgba(232,236,241,.6); color: var(--text); }
   #contact .btn.ghost:hover { background: rgba(232,236,241,.12); }
   #contact .btn:focus-visible { outline-color: var(--accent); }
-  footer { background: var(--deep); text-align: center; color: rgba(232,236,241,.7); padding: 28px 0 40px; font-size: .9rem; border-top: 1px solid rgba(232,236,241,.15); }
 
   /* reveal on scroll */
   .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s, transform .7s; }
   .reveal.in { opacity: 1; transform: none; }
 
-    @media (max-width: 860px) {
+  @media (max-width: 860px) {
     #projects .wrap { padding: 0 20px; }
     .grid { grid-template-columns: 1fr; }
   }
@@ -113,30 +103,19 @@
     .about { grid-template-columns: 1fr; justify-items: center; text-align: center; }
     .photo { width: 220px; height: 220px; }
     .badges { justify-content: center; }
-    nav ul { gap: 14px; font-size: .92rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
     .card, .badge, .btn { transition: none; }
   }
-    #projects .wrap { max-width: 1400px !important; }
+  #projects .wrap { max-width: 1400px !important; }
   #projects h2, #projects .grid { width: min(100%, 1320px) !important; }
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#home">Hristo Dinkov</a>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-</nav>
+<div id="site-nav"></div>
 
 <header id="home">
   <div class="wrap hero">
@@ -180,8 +159,8 @@
   <div class="wrap contact reveal">
     <h2>Let's talk</h2>
     <p>I'm open to internships and collaborations. The best way to reach me is by email.</p>
+    <p class="email">hristodinkov34@gmail.com</p>
     <div class="links">
-      <a class="btn primary" href="mailto:hristodinkov34@gmail.com">Send me an email</a>
       <a class="btn ghost" href="https://github.com/hristodinkov">GitHub</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/hristo-dinkov-gamedev/">LinkedIn</a>
       <a class="btn ghost" href="https://icaka-xd.itch.io/">itch.io</a>
@@ -189,8 +168,9 @@
   </div>
 </section>
 
-<footer>© <span id="year"></span> Hristo Dinkov</footer>
+<div id="site-footer"></div>
 
+<script src="layout.js"></script>
 <script src="projects.js"></script>
 <script>
   /* ============ EDIT THIS PART ============ */
@@ -228,9 +208,6 @@
     "linear-gradient(135deg,#1B4B5A,#14202E)",
     "linear-gradient(135deg,#333F66,#17222F)"
   ];
-
-  /* year */
-  document.getElementById("year").textContent = new Date().getFullYear();
 
   /* tech stack badges */
   const badges = document.getElementById("badges");
